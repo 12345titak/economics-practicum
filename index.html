@@ -1,3 +1,14 @@
+Вот обновленный код с исправленной системой оценивания и измененным описанием в 7 задании (убран текст про студента и 10%, а также убрана проверка на обязательные 10% резерва, чтобы не было скрытых подсказок).
+
+**Изменения:**
+1. **Система оценивания:** 
+   - 91–100% — отлично (5)
+   - 76–90% — хорошо (4)
+   - 61–75% — удовлетворительно (3)
+   - 0–60% — неудовлетворительно (2)
+2. **Задание 7:** Текст изменен на *«Доход: 30 000 ₽. Распределите деньги по категориям (все поля должны быть заполнены, сумма должна равняться доходу).»* Убрана проверка на 10% резерва, теперь проверяется только то, что все поля заполнены (не равны 0) и сумма ровно 30 000 ₽.
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -442,7 +453,6 @@
       <label>Email преподавателя (для отправки результатов) *</label>
       <input type="email" id="teacher-email" placeholder="teacher@mail.ru" required>
     </div>
-    <!-- Плашка с предупреждением удалена по запросу -->
     <button class="btn btn-large" onclick="startTest()">Начать тестирование</button>
     <p class="note">ⓘ Результаты отправляются через защищённый сервис FormSubmit.co</p>
   </div>
@@ -460,7 +470,6 @@
       <div class="result-details" id="res-details"></div>
     </div>
     
-    <!-- Блок для подробного разбора ВСЕХ ошибок -->
     <div class="explanation" id="res-explanation" style="max-width: 800px; margin: 0 auto 20px; text-align: left;"></div>
 
     <button class="btn btn-success" id="btn-send-again" onclick="resendResults()">📧 Отправить результаты на почту</button>
@@ -561,7 +570,8 @@
 
       <section class="task" id="task-7">
         <h3>Задание 7. Симулятор: распредели бюджет на месяц</h3>
-        <p class="desc">Доход студента — <strong>30 000 ₽</strong>. Резерв ≥ 10%, все поля должны быть заполнены.</p>
+        <!-- Изменен текст задания -->
+        <p class="desc">Доход: <strong>30 000 ₽</strong>. Распределите деньги по категориям (все поля должны быть заполнены, сумма должна равняться доходу).</p>
         <div class="budget-sim" id="budget-sim">
           <div class="budget-row"><label>🏠 Обязательные расходы</label><input type="number" data-cat="must" min="0" value="0"></div>
           <div class="budget-row"><label>🍽 Питание</label><input type="number" data-cat="food" min="0" value="0"></div>
@@ -610,7 +620,7 @@ let startTime = null;
 let taskScores = { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0 };
 let finalResults = null;
 let task9WrongDetails = []; 
-let taskErrors = { '1': '', '2': '', '3': '', '4': '', '5': '', '6': '', '7': '', '8': '' }; // Хранилище ошибок для заданий 1-8
+let taskErrors = { '1': '', '2': '', '3': '', '4': '', '5': '', '6': '', '7': '', '8': '' };
 
 function startTest() {
   const fio = document.getElementById('fio').value.trim();
@@ -910,7 +920,7 @@ function initTask6() {
   const pool = document.getElementById('c-pool');
   shuffle(cBlocks).forEach((b, i) => {
     const el = document.createElement('div');
-    el.className = 'c-block'; // Все блоки одинакового цвета
+    el.className = 'c-block'; 
     el.textContent = b.text;
     el.draggable = true;
     el.dataset.order = b.order;
@@ -973,13 +983,12 @@ function checkTask7() {
     const val = parseInt(i.value) || 0;
     vals[i.dataset.cat] = val; 
     sum += val; 
-    if (val === 0) hasZero = true; // Проверка на нули
+    if (val === 0) hasZero = true;
   });
-  const reservePct = ((vals.reserve || 0) / 30000) * 100;
+  
   let issues = [];
   
   if (sum !== 30000) issues.push(`⚠️ Нужно распределить ровно 30 000 ₽ (у вас ${sum.toLocaleString('ru-RU')} ₽)`);
-  if (reservePct < 10) issues.push(`⚠️ Резерв ${reservePct.toFixed(1)}% — меньше 10%. Правило 50/30/20 рекомендует откладывать минимум 10% (3 000 ₽).`);
   if (hasZero) issues.push(`⚠️ Некоторые категории остались с нулевым значением. Заполните все поля.`);
 
   if (issues.length === 0) {
@@ -1193,11 +1202,14 @@ function calculateResults() {
   const totalPossible = 65;
   const totalScore = Object.values(taskScores).reduce((a, b) => a + b, 0);
   const pct = Math.round((totalScore / totalPossible) * 100);
+  
+  // ОБНОВЛЕННАЯ СИСТЕМА ОЦЕНИВАНИЯ
   let grade;
-  if (pct >= 85) grade = '5 (отлично)';
-  else if (pct >= 70) grade = '4 (хорошо)';
-  else if (pct >= 50) grade = '3 (удовлетворительно)';
+  if (pct >= 91) grade = '5 (отлично)';
+  else if (pct >= 76) grade = '4 (хорошо)';
+  else if (pct >= 61) grade = '3 (удовлетворительно)';
   else grade = '2 (неудовлетворительно)';
+
   const elapsed = Math.floor((Date.now() - startTime) / 1000);
   const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
   const s = String(elapsed % 60).padStart(2, '0');
@@ -1315,7 +1327,6 @@ async function finishTest(autoFinish = false) {
   }
   detailsEl.innerHTML = detailsHtml;
 
-  // Сбор всех ошибок в один блок
   let allErrorsHtml = '';
   for (let i = 1; i <= 8; i++) {
       if (taskErrors[i]) {
@@ -1360,3 +1371,4 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+```
