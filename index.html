@@ -41,18 +41,6 @@
     font-size: 14px;
   }
   .reg-form input:focus { outline: none; border-color: #4a5fc1; }
-  .start-info {
-    background: #fff8e1;
-    border: 1px solid #ffd54f;
-    border-radius: 10px;
-    padding: 16px;
-    margin: 20px auto;
-    max-width: 600px;
-    text-align: left;
-    font-size: 14px;
-    color: #6d4c00;
-  }
-  .start-info b { color: #c77800; }
   .note { font-size: 12px; color: #777; margin-top: 14px; }
 
   .result-screen { padding: 40px 32px; text-align: center; display: none; }
@@ -170,8 +158,6 @@
     max-width: 220px;
   }
   .card.dragging { opacity: 0.4; cursor: grabbing; }
-  .card.correct { background: linear-gradient(135deg, #28a745, #20c997); }
-  .card.wrong { background: linear-gradient(135deg, #dc3545, #c82333); }
 
   .tf-list { display: flex; flex-direction: column; gap: 10px; }
   .tf-item {
@@ -195,8 +181,6 @@
     font-size: 13px;
   }
   .tf-buttons button.selected { background: #4a5fc1; color: #fff; border-color: #4a5fc1; }
-  .tf-item.correct { border-color: #28a745; background: #eafaf1; }
-  .tf-item.wrong { border-color: #dc3545; background: #fdecea; }
 
   .order-list { display: flex; flex-direction: column; gap: 8px; }
   .order-item {
@@ -249,8 +233,6 @@
   }
   .case-option:hover { border-color: #4a5fc1; background: #eef2ff; }
   .case-option.selected { border-color: #4a5fc1; background: #eef2ff; }
-  .case-option.correct { border-color: #28a745; background: #eafaf1; }
-  .case-option.wrong { border-color: #dc3545; background: #fdecea; }
   .case-option h4 { color: #4a5fc1; margin-bottom: 4px; font-size: 15px; }
   .case-option p { font-size: 13px; color: #555; }
 
@@ -336,8 +318,6 @@
   .match-item:hover { border-color: #4a5fc1; }
   .match-item.selected { border-color: #4a5fc1; background: #eef2ff; box-shadow: 0 0 0 2px rgba(74,95,193,0.3); }
   .match-item.paired { border-color: #17a2b8; background: #e0f7fa; }
-  .match-item.correct { border-color: #28a745 !important; background: #eafaf1 !important; }
-  .match-item.wrong { border-color: #dc3545 !important; background: #fdecea !important; }
   .match-counter {
     text-align: center;
     margin: 12px 0;
@@ -462,10 +442,7 @@
       <label>Email преподавателя (для отправки результатов) *</label>
       <input type="email" id="teacher-email" placeholder="teacher@mail.ru" required>
     </div>
-    <div class="start-info">
-      <b>⚠️ Внимание!</b> На выполнение всех заданий даётся <b>25 минут</b>.<br><br>
-      <b>📧 Отправка результатов:</b> используется сервис FormSubmit.co. При первой отправке преподавателю придёт письмо с просьбой подтвердить email — нужно один раз кликнуть по ссылке. После этого результаты будут приходить автоматически.
-    </div>
+    <!-- Плашка с предупреждением удалена по запросу -->
     <button class="btn btn-large" onclick="startTest()">Начать тестирование</button>
     <p class="note">ⓘ Результаты отправляются через защищённый сервис FormSubmit.co</p>
   </div>
@@ -483,8 +460,8 @@
       <div class="result-details" id="res-details"></div>
     </div>
     
-    <!-- Блок для подробного разбора ошибок в результатах -->
-    <div class="explanation" id="res-explanation" style="max-width: 600px; margin: 0 auto 20px; text-align: left;"></div>
+    <!-- Блок для подробного разбора ВСЕХ ошибок -->
+    <div class="explanation" id="res-explanation" style="max-width: 800px; margin: 0 auto 20px; text-align: left;"></div>
 
     <button class="btn btn-success" id="btn-send-again" onclick="resendResults()">📧 Отправить результаты на почту</button>
     <button class="btn" onclick="downloadResults()">💾 Скачать результаты (.txt)</button>
@@ -525,7 +502,6 @@
         </div>
         <button class="btn" onclick="checkTask1()">Завершить задание</button>
         <div class="feedback" id="fb-1"></div>
-        <div class="explanation" id="exp-1"></div>
       </section>
 
       <section class="task" id="task-2">
@@ -534,7 +510,6 @@
         <div class="tf-list" id="tf-list"></div>
         <button class="btn" onclick="checkTask2()">Завершить задание</button>
         <div class="feedback" id="fb-2"></div>
-        <div class="explanation" id="exp-2"></div>
       </section>
 
       <section class="task" id="task-3">
@@ -543,7 +518,6 @@
         <div class="order-list" id="order-list"></div>
         <button class="btn" onclick="checkTask3()">Завершить задание</button>
         <div class="feedback" id="fb-3"></div>
-        <div class="explanation" id="exp-3"></div>
       </section>
 
       <section class="task" id="task-4">
@@ -564,7 +538,6 @@
         </table>
         <button class="btn" onclick="checkTask4()">Проверить</button>
         <div class="feedback" id="fb-4"></div>
-        <div class="explanation" id="exp-4"></div>
       </section>
 
       <section class="task" id="task-5">
@@ -573,7 +546,6 @@
         <div class="case-options" id="case-options"></div>
         <button class="btn" onclick="checkTask5()">Проверить выбор</button>
         <div class="feedback" id="fb-5"></div>
-        <div class="explanation" id="exp-5"></div>
       </section>
 
       <section class="task" id="task-6">
@@ -585,12 +557,11 @@
         </div>
         <button class="btn" onclick="checkTask6()">Проверить</button>
         <div class="feedback" id="fb-6"></div>
-        <div class="explanation" id="exp-6"></div>
       </section>
 
       <section class="task" id="task-7">
         <h3>Задание 7. Симулятор: распредели бюджет на месяц</h3>
-        <p class="desc">Доход студента — <strong>30 000 ₽</strong>. Резерв ≥ 10%, сумма не должна превышать доход.</p>
+        <p class="desc">Доход студента — <strong>30 000 ₽</strong>. Резерв ≥ 10%, все поля должны быть заполнены.</p>
         <div class="budget-sim" id="budget-sim">
           <div class="budget-row"><label>🏠 Обязательные расходы</label><input type="number" data-cat="must" min="0" value="0"></div>
           <div class="budget-row"><label>🍽 Питание</label><input type="number" data-cat="food" min="0" value="0"></div>
@@ -603,7 +574,6 @@
         </div>
         <button class="btn" onclick="checkTask7()">Проверить бюджет</button>
         <div class="feedback" id="fb-7"></div>
-        <div class="explanation" id="exp-7"></div>
       </section>
 
       <section class="task" id="task-8">
@@ -618,7 +588,6 @@
         <button class="btn" onclick="checkTask8()">Проверить соответствия</button>
         <button class="btn btn-secondary" onclick="resetTask8()">Сбросить все пары</button>
         <div class="feedback" id="fb-8"></div>
-        <div class="explanation" id="exp-8"></div>
       </section>
 
       <section class="task" id="task-9">
@@ -627,7 +596,6 @@
         <div id="final-test"></div>
         <button class="btn btn-large" id="btn-finish" onclick="finishTest()">🎓 Завершить тест и отправить результаты</button>
         <div class="feedback" id="fb-9"></div>
-        <div class="explanation" id="exp-9"></div>
       </section>
 
     </main>
@@ -641,7 +609,8 @@ let timerInterval = null;
 let startTime = null;
 let taskScores = { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0 };
 let finalResults = null;
-let task9WrongDetails = []; // Для хранения разбора ошибок 9 задания
+let task9WrongDetails = []; 
+let taskErrors = { '1': '', '2': '', '3': '', '4': '', '5': '', '6': '', '7': '', '8': '' }; // Хранилище ошибок для заданий 1-8
 
 function startTest() {
   const fio = document.getElementById('fio').value.trim();
@@ -682,11 +651,6 @@ function showFeedback(id, type, text) {
   const el = document.getElementById(id);
   el.className = `feedback show ${type}`;
   el.innerHTML = text;
-}
-function showExplanation(id, html) {
-  const el = document.getElementById(id);
-  el.className = 'explanation show';
-  el.innerHTML = html;
 }
 function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
@@ -742,26 +706,29 @@ function checkTask1() {
   const cards = document.querySelectorAll('.dnd-column .card');
   if (cards.length < 12) { showFeedback('fb-1', 'error', `Размещено только ${cards.length} из 12 карточек.`); return; }
   let correct = 0;
+  let errorHtml = '<b>Задание 1 (Бизнес-модель):</b><ul>';
   cards.forEach(c => {
-    if (c.dataset.zone === c.parentElement.dataset.zone) { c.classList.add('correct'); c.classList.remove('wrong'); correct++; }
-    else { c.classList.add('wrong'); c.classList.remove('correct'); }
+    if (c.dataset.zone === c.parentElement.dataset.zone) { correct++; }
+    else {
+      const zoneName = { resources: 'Ресурсы', processes: 'Процессы', results: 'Результаты' }[c.dataset.zone];
+      errorHtml += `<li>«${c.textContent}» должно быть в зоне «${zoneName}».</li>`;
+    }
   });
   taskScores['1'] = correct;
-  const pct = Math.round((correct / 12) * 100);
-  showFeedback('fb-1', pct >= 80 ? 'success' : pct >= 50 ? 'info' : 'error', `Правильно: ${correct}/12 (${pct}%).`);
-  showExplanation('exp-1', `<b>💡 Пояснение:</b> Бизнес-модель состоит из трёх блоков. <b>Ресурсы</b> — это всё, что нужно для запуска (капитал, помещение, команда, оборудование). <b>Процессы</b> — действия по созданию ценности (производство, маркетинг, логистика, обслуживание). <b>Результаты</b> — итоги деятельности (прибыль, удовлетворённость клиентов, доля рынка, репутация). Если карточка красная — она не в той зоне.`);
+  if (correct < 12) { errorHtml += '</ul>'; taskErrors['1'] = errorHtml; } else { taskErrors['1'] = ''; }
+  showFeedback('fb-1', 'info', `Задание завершено. Правильно: ${correct}/12. Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 2 ===== */
 const tf2 = [
-  { text: 'Предприниматель — это тот, кто много рискует без расчёта.', answer: false, exp: 'Предприниматель рискует осознанно, оценивая риски и принимая взвешенные решения.' },
-  { text: 'Бизнес-план помогает оценить риски и привлечь инвестиции.', answer: true, exp: 'Бизнес-план — это документ, описывающий цели, стратегию, риски и финансовые прогнозы.' },
-  { text: 'Для открытия ИП обязательно нужно высшее экономическое образование.', answer: false, exp: 'Для регистрации ИП образование не требуется — достаточно паспорта и заявления.' },
-  { text: 'Целевая аудитория — это конкретная группа потребителей.', answer: true, exp: 'ЦА — это сегмент рынка, на который ориентирован продукт или услуга.' },
-  { text: 'Стартап — это любая вновь созданная компания.', answer: false, exp: 'Стартап — это компания с инновационной идеей и потенциалом быстрого роста, а не любой новый бизнес.' },
-  { text: 'Точка безубыточности — объём продаж, при котором доходы равны расходам.', answer: true, exp: 'В точке безубыточности прибыль равна нулю: выручка покрывает все затраты.' },
-  { text: 'Франшиза позволяет использовать готовую бизнес-модель за плату.', answer: true, exp: 'Франшиза — это право использовать бренд, технологии и поддержку франчайзера.' },
-  { text: 'Предпринимательская деятельность в РФ не требует регистрации.', answer: false, exp: 'В РФ предпринимательская деятельность требует обязательной регистрации (ИП или ООО).' }
+  { text: 'Предприниматель — это тот, кто много рискует без расчёта.', answer: false, exp: 'Предприниматель рискует осознанно, оценивая риски.' },
+  { text: 'Бизнес-план помогает оценить риски и привлечь инвестиции.', answer: true, exp: 'Бизнес-план описывает цели, стратегию и финансовые прогнозы.' },
+  { text: 'Для открытия ИП обязательно нужно высшее экономическое образование.', answer: false, exp: 'Для регистрации ИП образование не требуется.' },
+  { text: 'Целевая аудитория — это конкретная группа потребителей.', answer: true, exp: 'ЦА — это сегмент рынка, на который ориентирован продукт.' },
+  { text: 'Стартап — это любая вновь созданная компания.', answer: false, exp: 'Стартап — это компания с инновационной идеей и потенциалом роста.' },
+  { text: 'Точка безубыточности — объём продаж, при котором доходы равны расходам.', answer: true, exp: 'В точке безубыточности прибыль равна нулю.' },
+  { text: 'Франшиза позволяет использовать готовую бизнес-модель за плату.', answer: true, exp: 'Франшиза — это право использовать бренд и технологии.' },
+  { text: 'Предпринимательская деятельность в РФ не требует регистрации.', answer: false, exp: 'В РФ требуется регистрация (ИП или ООО).' }
 ];
 function initTask2() {
   const list = document.getElementById('tf-list');
@@ -788,24 +755,20 @@ function selectTF(btn, value) {
 }
 function checkTask2() {
   let correct = 0;
-  const wrongExps = [];
+  let errorHtml = '<b>Задание 2 (Мифы):</b><ul>';
   document.querySelectorAll('.tf-item').forEach(row => {
     const sel = row.dataset.selected;
     if (sel === undefined) return;
     const isCorrect = (sel === 'true') === (row.dataset.answer === 'true');
-    row.classList.remove('correct', 'wrong');
-    row.classList.add(isCorrect ? 'correct' : 'wrong');
     if (isCorrect) correct++;
-    else wrongExps.push(tf2[parseInt(row.dataset.idx)].exp);
+    else {
+      const q = tf2[parseInt(row.dataset.idx)];
+      errorHtml += `<li>«${q.text}» — ${q.answer ? 'Верно' : 'Неверно'}. ${q.exp}</li>`;
+    }
   });
   taskScores['2'] = correct;
-  const pct = Math.round((correct / 8) * 100);
-  showFeedback('fb-2', pct >= 80 ? 'success' : pct >= 50 ? 'info' : 'error', `Правильно: ${correct}/8 (${pct}%).`);
-  let expHtml = '<b>💡 Пояснения к ошибкам:</b><ul>';
-  if (wrongExps.length === 0) expHtml += '<li>Ошибок нет — отлично!</li>';
-  else wrongExps.forEach(e => expHtml += `<li>${e}</li>`);
-  expHtml += '</ul>';
-  showExplanation('exp-2', expHtml);
+  if (correct < 8) { errorHtml += '</ul>'; taskErrors['2'] = errorHtml; } else { taskErrors['2'] = ''; }
+  showFeedback('fb-2', 'info', `Задание завершено. Правильно: ${correct}/8. Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 3 ===== */
@@ -851,35 +814,22 @@ function updateOrderNums() {
 }
 function checkTask3() {
   let correct = 0;
-  const wrongItems = [];
+  let errorHtml = '<b>Задание 3 (Жизненный цикл):</b><ul>';
   document.querySelectorAll('#order-list .order-item').forEach((el, i) => {
-    if (parseInt(el.dataset.order) === i + 1) {
-      el.style.background = '#eafaf1'; el.style.borderColor = '#28a745'; correct++;
-    } else {
-      el.style.background = '#fdecea'; el.style.borderColor = '#dc3545';
-      wrongItems.push({ pos: i + 1, text: el.querySelector('div:last-child').textContent, correctPos: parseInt(el.dataset.order) });
-    }
+    if (parseInt(el.dataset.order) === i + 1) { correct++; }
+    else { errorHtml += `<li>«${el.querySelector('div:last-child').textContent}» должно быть на позиции ${el.dataset.order}, а не ${i+1}.</li>`; }
   });
   taskScores['3'] = correct;
-  const pct = Math.round((correct / 6) * 100);
-  showFeedback('fb-3', pct >= 80 ? 'success' : pct >= 50 ? 'info' : 'error', `Правильно: ${correct}/6 (${pct}%).`);
-  let expHtml = '<b>💡 Правильный порядок:</b><ol>';
-  order3.forEach(o => expHtml += `<li>${o.text}</li>`);
-  expHtml += '</ol>';
-  if (wrongItems.length > 0) {
-    expHtml += '<b>Ваши ошибки:</b><ul>';
-    wrongItems.forEach(w => expHtml += `<li>На позиции ${w.pos} стоит «${w.text}», а должно быть на позиции ${w.correctPos}.</li>`);
-    expHtml += '</ul>';
-  }
-  showExplanation('exp-3', expHtml);
+  if (correct < 6) { errorHtml += '</ul>'; taskErrors['3'] = errorHtml; } else { taskErrors['3'] = ''; }
+  showFeedback('fb-3', 'info', `Задание завершено. Правильно: ${correct}/6. Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 4 ===== */
 const finInstruments = [
-  { name: 'Банковский вклад', answers: [true, false, false, true, '1 000 ₽'], exp: 'Вклад защищён АСВ до 1,4 млн ₽, но средства заморожены на срок вклада. Доходность обычно ниже инфляции.' },
-  { name: 'Накопительный счёт', answers: [true, true, false, true, 'от 1 ₽'], exp: 'Накопительный счёт — гибкий инструмент: можно снимать и пополнять, есть страховка АСВ.' },
-  { name: 'ПИФ', answers: [true, false, true, false, 'от 1 000 ₽'], exp: 'ПИФ может дать доходность выше инфляции, но несёт рыночный риск и не страхуется АСВ.' },
-  { name: 'Наличные «под подушкой»', answers: [false, true, true, false, '—'], exp: 'Наличные не защищены от инфляции (обесцениваются), нет страховки, риск потери или кражи.' }
+  { name: 'Банковский вклад', answers: [true, false, false, true, '1 000 ₽'] },
+  { name: 'Накопительный счёт', answers: [true, true, false, true, 'от 1 ₽'] },
+  { name: 'ПИФ', answers: [true, false, true, false, 'от 1 000 ₽'] },
+  { name: 'Наличные «под подушкой»', answers: [false, true, true, false, '—'] }
 ];
 const finCorrect = [[true,false,false,true],[true,true,false,true],[true,false,true,false],[false,true,true,false]];
 function initTask4() {
@@ -898,31 +848,28 @@ function initTask4() {
 }
 function checkTask4() {
   let correct = 0, total = 0;
-  const wrongExps = [];
+  let errorHtml = '<b>Задание 4 (Фин. инструменты):</b><ul>';
   finCorrect.forEach((row, i) => {
     row.forEach((val, j) => {
       total++;
       const cb = document.querySelector(`input[data-row="${i}"][data-col="${j}"]`);
       if (cb.checked === val) correct++;
-      else if (!val && cb.checked) wrongExps.push(`${finInstruments[i].name}: «${['защита от инфляции','доступность','риск','АСВ'][j]}» — не отмечено в эталоне`);
-      else if (val && !cb.checked) wrongExps.push(`${finInstruments[i].name}: «${['защита от инфляции','доступность','риск','АСВ'][j]}» — должно быть отмечено`);
-      cb.parentElement.style.background = cb.checked === val ? '#eafaf1' : '#fdecea';
+      else {
+        const action = val ? 'должно быть отмечено' : 'не должно быть отмечено';
+        errorHtml += `<li>${finInstruments[i].name}: «${['защита от инфляции','доступность','риск','АСВ'][j]}» — ${action}.</li>`;
+      }
     });
   });
   taskScores['4'] = correct;
-  const pct = Math.round((correct / total) * 100);
-  showFeedback('fb-4', pct >= 80 ? 'success' : pct >= 50 ? 'info' : 'error', `Совпадение с эталоном: ${correct}/${total} (${pct}%).`);
-  let expHtml = '<b>💡 Пояснения по инструментам:</b><ul>';
-  finInstruments.forEach(inst => expHtml += `<li><b>${inst.name}:</b> ${inst.exp}</li>`);
-  expHtml += '</ul>';
-  showExplanation('exp-4', expHtml);
+  if (correct < total) { errorHtml += '</ul>'; taskErrors['4'] = errorHtml; } else { taskErrors['4'] = ''; }
+  showFeedback('fb-4', 'info', `Задание завершено. Правильно: ${correct}/${total}. Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 5 ===== */
 const caseOptions = [
-  { title: 'Вклад А', desc: '16% годовых, без частичного снятия. Максимальная ставка, но деньги заморожены.', correct: false, exp: 'Высокая ставка, но нет ликвидности — нельзя снять деньги до конца срока.' },
-  { title: 'Вклад Б', desc: '12% годовых, с возможностью частичного снятия. Разумный баланс доходности и ликвидности.', correct: true, exp: 'Оптимальный выбор: есть и доходность, и доступ к средствам, и страховка АСВ.' },
-  { title: 'Вклад В', desc: '18% годовых, но банк без страховки АСВ. Высокая доходность, но высокий риск.', correct: false, exp: 'Высокая ставка часто означает высокий риск. Без АСВ можно потерять все деньги при банкротстве банка.' }
+  { title: 'Вклад А', desc: '16% годовых, без частичного снятия. Максимальная ставка, но деньги заморожены.', correct: false },
+  { title: 'Вклад Б', desc: '12% годовых, с возможностью частичного снятия. Разумный баланс доходности и ликвидности.', correct: true },
+  { title: 'Вклад В', desc: '18% годовых, но банк без страховки АСВ. Высокая доходность, но высокий риск.', correct: false }
 ];
 function initTask5() {
   const wrap = document.getElementById('case-options');
@@ -943,17 +890,9 @@ function checkTask5() {
   if (!sel) { showFeedback('fb-5', 'error', 'Выберите один из вариантов.'); return; }
   const idx = parseInt(sel.dataset.idx);
   const isCorrect = caseOptions[idx].correct;
-  document.querySelectorAll('.case-option').forEach((el, i) => {
-    el.classList.remove('correct', 'wrong');
-    if (caseOptions[i].correct) el.classList.add('correct');
-    else if (i === idx && !isCorrect) el.classList.add('wrong');
-  });
   taskScores['5'] = isCorrect ? 1 : 0;
-  showFeedback('fb-5', isCorrect ? 'success' : 'error', isCorrect ? '✅ Верно!' : '❌ Неверно.');
-  let expHtml = '<b>💡 Разбор всех вариантов:</b><ul>';
-  caseOptions.forEach(o => expHtml += `<li><b>${o.title}:</b> ${o.exp}</li>`);
-  expHtml += '</ul><b>Вывод:</b> при выборе вклада нужно балансировать три критерия: доходность, ликвидность (доступность) и надёжность (АСВ).';
-  showExplanation('exp-5', expHtml);
+  if (!isCorrect) { taskErrors['5'] = '<b>Задание 5 (Выбор вклада):</b><ul><li>Вы выбрали неверный вариант. Правильный: Вклад Б (баланс доходности и ликвидности).</li></ul>'; } else { taskErrors['5'] = ''; }
+  showFeedback('fb-5', 'info', `Задание завершено. ${isCorrect ? 'Верно!' : 'Есть ошибка.'} Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 6 ===== */
@@ -971,8 +910,7 @@ function initTask6() {
   const pool = document.getElementById('c-pool');
   shuffle(cBlocks).forEach((b, i) => {
     const el = document.createElement('div');
-    // Убрали добавление класса 'trash', теперь все блоки одинакового цвета
-    el.className = 'c-block';
+    el.className = 'c-block'; // Все блоки одинакового цвета
     el.textContent = b.text;
     el.draggable = true;
     el.dataset.order = b.order;
@@ -1002,29 +940,19 @@ function checkTask6() {
   let poolOk = true;
   poolBlocks.forEach(b => { if (b.dataset.trash !== 'true') poolOk = false; });
   let totalCorrect = 0;
-  const wrongBlocks = [];
+  let errorHtml = '<b>Задание 6 (Личный финплан):</b><ul>';
   [...blocks].forEach((b, i) => {
-    if (parseInt(b.dataset.order) === i + 1 && b.dataset.trash !== 'true') {
-      b.style.background = 'linear-gradient(135deg, #28a745, #20c997)'; // Зеленый при проверке
-      totalCorrect++;
-    } else {
-      b.style.background = 'linear-gradient(135deg, #dc3545, #c82333)'; // Красный при проверке
-      wrongBlocks.push(b.textContent);
-    }
+    if (parseInt(b.dataset.order) === i + 1 && b.dataset.trash !== 'true') { totalCorrect++; }
+    else { errorHtml += `<li>Блок «${b.textContent}» стоит не на своем месте.</li>`; }
   });
+  if (!poolOk) errorHtml += `<li>В пуле остались обязательные блоки. Лишние: Кредит на всё, Траты без учёта, Занять у друзей.</li>`;
+  
   taskScores['6'] = totalCorrect;
-  const pct = Math.round((totalCorrect / 5) * 100);
-  showFeedback('fb-6', pct === 100 && poolOk ? 'success' : pct >= 60 ? 'info' : 'error',
-    `Правильных блоков: ${totalCorrect}/5. ${poolOk ? '✅ Лишние блоки отфильтрованы.' : '❌ В пуле должны остаться только лишние блоки.'}`);
-  let expHtml = '<b>💡 Правильная структура личного финансового плана:</b><ol>';
-  expHtml += '<li>Определение финансовых целей</li><li>Учёт доходов</li><li>Планирование расходов</li><li>Формирование резервного фонда</li><li>Накопления и инвестиции</li>';
-  expHtml += '</ol><b>Лишние блоки (не должны быть в плане):</b> «Кредит на всё», «Траты без учёта», «Занять у друзей» — это антипримеры финансового поведения.';
-  if (wrongBlocks.length > 0) expHtml += `<br><b>Ваши ошибки:</b> неправильно размещены — ${wrongBlocks.join(', ')}.`;
-  showExplanation('exp-6', expHtml);
+  if (totalCorrect < 5 || !poolOk) { errorHtml += '</ul>'; taskErrors['6'] = errorHtml; } else { taskErrors['6'] = ''; }
+  showFeedback('fb-6', 'info', `Задание завершено. Правильных блоков: ${totalCorrect}/5. Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 7 ===== */
-// ВОТ ЗДЕСЬ БЫЛА ОШИБКА. Функция initTask7 отсутствовала, из-за чего скрипт падал.
 function initTask7() {
   document.querySelectorAll('#budget-sim input').forEach(inp => inp.addEventListener('input', updateBudget));
 }
@@ -1040,24 +968,28 @@ function updateBudget() {
 function checkTask7() {
   let sum = 0;
   const vals = {};
-  document.querySelectorAll('#budget-sim input').forEach(i => { vals[i.dataset.cat] = parseInt(i.value) || 0; sum += vals[i.dataset.cat]; });
+  let hasZero = false;
+  document.querySelectorAll('#budget-sim input').forEach(i => { 
+    const val = parseInt(i.value) || 0;
+    vals[i.dataset.cat] = val; 
+    sum += val; 
+    if (val === 0) hasZero = true; // Проверка на нули
+  });
   const reservePct = ((vals.reserve || 0) / 30000) * 100;
   let issues = [];
-  if (sum > 30000) issues.push(`⚠️ Превышение дохода: ${sum.toLocaleString('ru-RU')} ₽`);
-  if (reservePct < 10) issues.push(`⚠️ Резерв ${reservePct.toFixed(1)}% — меньше 10%`);
+  
+  if (sum !== 30000) issues.push(`⚠️ Нужно распределить ровно 30 000 ₽ (у вас ${sum.toLocaleString('ru-RU')} ₽)`);
+  if (reservePct < 10) issues.push(`⚠️ Резерв ${reservePct.toFixed(1)}% — меньше 10%. Правило 50/30/20 рекомендует откладывать минимум 10% (3 000 ₽).`);
+  if (hasZero) issues.push(`⚠️ Некоторые категории остались с нулевым значением. Заполните все поля.`);
+
   if (issues.length === 0) {
     taskScores['7'] = 1;
-    showFeedback('fb-7', 'success', `✅ Бюджет сбалансирован! Резерв: ${reservePct.toFixed(1)}%.`);
+    taskErrors['7'] = '';
   } else {
     taskScores['7'] = 0;
-    showFeedback('fb-7', 'error', issues.join('<br>'));
+    taskErrors['7'] = `<b>Задание 7 (Бюджет):</b><ul>${issues.map(i => `<li>${i}</li>`).join('')}</ul>`;
   }
-  showExplanation('exp-7', `<b>💡 Принципы составления бюджета:</b><ul>
-    <li><b>Правило 50/30/20:</b> 50% — обязательные расходы, 30% — желания, 20% — накопления и резерв.</li>
-    <li><b>Резервный фонд</b> должен составлять минимум 10% дохода (оптимально — 3–6 месячных расходов).</li>
-    <li><b>Сумма расходов</b> не должна превышать доход — иначе возникает дефицит.</li>
-    <li><b>Накопления</b> — это не остаток после трат, а обязательная статья расхода.</li>
-  </ul>`);
+  showFeedback('fb-7', 'info', `Задание завершено. ${issues.length === 0 ? 'Успешно.' : 'Есть ошибки.'} Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 8 ===== */
@@ -1143,11 +1075,10 @@ function resetTask8() {
   matchPairs = {};
   selectedTaskIdx = null;
   document.querySelectorAll('#match-tasks .match-item, #match-tools .match-item').forEach(el => {
-    el.classList.remove('paired', 'selected', 'correct', 'wrong');
+    el.classList.remove('paired', 'selected');
   });
   updateMatchCounter();
   document.getElementById('fb-8').className = 'feedback';
-  document.getElementById('exp-8').className = 'explanation';
 }
 
 function checkTask8() {
@@ -1157,35 +1088,20 @@ function checkTask8() {
     return;
   }
   let correct = 0;
-  const wrongPairs = [];
-  document.querySelectorAll('#match-tasks .match-item, #match-tools .match-item').forEach(el => {
-    el.classList.remove('correct', 'wrong');
-  });
+  let errorHtml = '<b>Задание 8 (Matching):</b><ul>';
   Object.keys(matchPairs).forEach(taskIdx => {
     const toolIdx = matchPairs[taskIdx];
     const isCorrect = parseInt(taskIdx) === toolIdx;
-    const taskEl = document.querySelector(`#match-tasks [data-idx="${taskIdx}"]`);
-    const toolEl = document.querySelector(`#match-tools [data-idx="${toolIdx}"]`);
-    taskEl.classList.remove('paired');
-    toolEl.classList.remove('paired');
-    taskEl.classList.add(isCorrect ? 'correct' : 'wrong');
-    toolEl.classList.add(isCorrect ? 'correct' : 'wrong');
     if (isCorrect) correct++;
-    else wrongPairs.push({ task: matchData[parseInt(taskIdx)].task, tool: matchData[toolIdx].tool, correctTool: matchData[parseInt(taskIdx)].tool });
+    else {
+      const correctTool = matchData[parseInt(taskIdx)].tool;
+      const userTool = matchData[toolIdx].tool;
+      errorHtml += `<li>«${matchData[parseInt(taskIdx)].task}» вы соединили с «${userTool}», а правильно — «${correctTool}».</li>`;
+    }
   });
   taskScores['8'] = correct;
-  const pct = Math.round((correct / matchData.length) * 100);
-  showFeedback('fb-8', pct >= 80 ? 'success' : pct >= 50 ? 'info' : 'error',
-    `Верных соответствий: ${correct}/${matchData.length} (${pct}%).`);
-  let expHtml = '<b>💡 Правильные соответствия:</b><ul>';
-  matchData.forEach(m => expHtml += `<li><b>${m.task}</b> → ${m.tool}</li>`);
-  expHtml += '</ul>';
-  if (wrongPairs.length > 0) {
-    expHtml += '<b>Ваши ошибки:</b><ul>';
-    wrongPairs.forEach(w => expHtml += `<li>«${w.task}» вы соединили с «${w.tool}», а правильно — «${w.correctTool}».</li>`);
-    expHtml += '</ul>';
-  }
-  showExplanation('exp-8', expHtml);
+  if (correct < matchData.length) { errorHtml += '</ul>'; taskErrors['8'] = errorHtml; } else { taskErrors['8'] = ''; }
+  showFeedback('fb-8', 'info', `Задание завершено. Правильно: ${correct}/${matchData.length}. Подробности в конце теста.`);
 }
 
 /* ===== ЗАДАНИЕ 9 ===== */
@@ -1194,12 +1110,12 @@ const finalTest = [
   { q: 'Что такое дефицит бюджета?', opts: ['Расходы превышают доходы', 'Доходы превышают расходы', 'Доходы равны расходам', 'Бюджет без накоплений'], correct: 0, exp: 'Дефицит — ситуация, когда расходы больше доходов.' },
   { q: 'Что такое профицит бюджета?', opts: ['Превышение расходов', 'Превышение доходов над расходами', 'Отсутствие бюджета', 'Долг'], correct: 1, exp: 'Профицит — когда доходы превышают расходы (положительный баланс).' },
   { q: 'Что такое инфляция?', opts: ['Рост покупательной способности', 'Устойчивый рост цен', 'Снижение ключевой ставки', 'Рост ВВП'], correct: 1, exp: 'Инфляция — устойчивое повышение общего уровня цен.' },
-  { q: 'Какой размер резервного фонда считается базово достаточным?', opts: ['3–6 месячных расходов', '1 неделя расходов', '10% дохода', 'Не нужен'], correct: 0, exp: 'Рекомендуемый резерв — 3–6 месячных расходов для финансовой безопасности.' },
-  { q: 'Обязательные расходы студента (несколько):', opts: ['Проездной', 'Продукты', 'Оплата общежития', 'Кино'], correct: [0, 1, 2], multi: true, exp: 'Обязательные — это то, без чего нельзя: жильё, еда, транспорт. Кино — развлечение.' },
+  { q: 'Какой размер резервного фонда считается базово достаточным?', opts: ['3–6 месячных расходов', '1 неделя расходов', '10% дохода', 'Не нужен'], correct: 0, exp: 'Рекомендуемый резерв — 3–6 месячных расходов. Согласно правилу 50/30/20, на сбережения и резерв откладывается минимум 10-20% дохода.' },
+  { q: 'Обязательные расходы студента (несколько):', opts: ['Проездной', 'Продукты', 'Оплата общежития', 'Кино'], correct: [0, 1, 2], multi: true, exp: 'Обязательные — это то, без чего нельзя: жильё, еда, транспорт. Кино — развлечение. По правилу 50/30/20 на них уходит около 50% дохода, а на резерв — минимум 10%.' },
   { q: 'Признаки надёжного вклада (несколько):', opts: ['Участие в АСВ', 'Высокая ключевая ставка', 'Наличие лицензии ЦБ', 'Обещание двойной доходности'], correct: [0, 2], multi: true, exp: 'Надёжный вклад: участие в АСВ и лицензия ЦБ. Высокая ставка и обещания двойной доходности — признаки риска.' },
   { q: 'Что защищает вклад от инфляции?', opts: ['Ставка выше уровня инфляции', 'Сам факт вклада', 'Страховка АСВ', 'Срок вклада'], correct: 0, exp: 'Только процентная ставка выше инфляции сохраняет покупательную способность.' },
   { q: 'Учёт ежедневных трат — это...', opts: ['Приложение-трекер', 'Банковский вклад', 'Наличные', 'Кредитная карта'], correct: 0, exp: 'Для учёта трат используется приложение-трекер расходов.' },
-  { q: 'Доход 25 000 ₽, расходы 15 000 ₽. Резерв за 3 месяца при 10% от дохода?', opts: ['7 500 ₽', '10 000 ₽', '2 500 ₽', '5 000 ₽'], correct: 0, exp: '10% от 25 000 = 2 500 ₽ в месяц. За 3 месяца: 2 500 × 3 = 7 500 ₽.' },
+  { q: 'Доход 25 000 ₽, расходы 15 000 ₽. Резерв за 3 месяца при 10% от дохода?', opts: ['7 500 ₽', '10 000 ₽', '2 500 ₽', '5 000 ₽'], correct: 0, exp: 'Согласно правилу 50/30/20, на резерв откладывается минимум 10% от дохода. 10% от 25 000 = 2 500 ₽ в месяц. За 3 месяца: 2 500 × 3 = 7 500 ₽.' },
   { q: 'Доход 30 000 ₽, откладывается 15%. Накопление за полгода?', opts: ['27 000 ₽', '45 000 ₽', '18 000 ₽', '9 000 ₽'], correct: 0, exp: '15% от 30 000 = 4 500 ₽ в месяц. За 6 месяцев: 4 500 × 6 = 27 000 ₽.' },
   { q: 'Ключевой принцип финансовой безопасности:', opts: ['Тратить всё под ноль', 'Резерв ≥ 3–6 месячных расходов', 'Хранить всё в наличных', 'Брать кредиты'], correct: 1, exp: 'Главный принцип — наличие резервного фонда на 3–6 месяцев расходов.' }
 ];
@@ -1228,7 +1144,7 @@ function initTask9() {
 
 function calculateFinalScore() {
   let correct = 0;
-  task9WrongDetails = []; // Очищаем перед новым расчетом
+  task9WrongDetails = []; 
   
   document.querySelectorAll('.test-question').forEach((q, index) => {
     const isMulti = q.dataset.multi === '1';
@@ -1258,14 +1174,13 @@ function calculateFinalScore() {
     if (isCorrect) {
       correct++;
     } else {
-      // Сохраняем подробный разбор ошибки для отображения на экране результатов
       task9WrongDetails.push(`
-        <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed #ccc;">
+        <li style="margin-bottom: 8px;">
           <b>Вопрос ${index + 1}: ${originalQ.q}</b><br>
           <span style="color: #dc3545;">Ваш ответ: ${userAnsText}</span><br>
           <span style="color: #28a745;">Правильный ответ: ${correctAnsText}</span><br>
           💡 <i>${originalQ.exp}</i>
-        </div>
+        </li>
       `);
     }
   });
@@ -1331,7 +1246,6 @@ async function sendResultsByEmail(results) {
   btn.disabled = true;
   btn.innerHTML = '<span class="loader"></span>Отправка...';
   try {
-    // Форматируем детали в HTML для красивого отображения в таблице
     const detailsHtml = Object.entries(results.details).map(([k, v]) => `<b>${k}:</b> ${v}`).join('<br>');
 
     const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(studentData.teacherEmail)}`, {
@@ -1339,7 +1253,7 @@ async function sendResultsByEmail(results) {
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: `Результаты: ${studentData.fio} (${studentData.group})`,
-        _template: 'table', // Используем табличный шаблон, как на скриншоте
+        _template: 'table',
         'ФИО': studentData.fio,
         'Группа': studentData.group,
         'Почта': studentData.email,
@@ -1351,7 +1265,7 @@ async function sendResultsByEmail(results) {
     });
     const data = await response.json();
     if (data.success === true || data.success === 'true') {
-      statusEl.innerHTML = `<div class="status-msg success">✅ <b>Результаты успешно отправлены на email преподавателя!</b><br><small>Если письмо не приходит — проверьте папку «Спам». При первой отправке FormSubmit мог запросить подтверждение email.</small></div>`;
+      statusEl.innerHTML = `<div class="status-msg success">✅ <b>Результаты успешно отправлены на email преподавателя!</b><br><small>Если письмо не приходит — проверьте папку «Спам».</small></div>`;
       btn.innerHTML = '📧 Отправить ещё раз';
       btn.disabled = false;
       return true;
@@ -1401,13 +1315,23 @@ async function finishTest(autoFinish = false) {
   }
   detailsEl.innerHTML = detailsHtml;
 
-  // Вывод подробного разбора ошибок в 9 задании на экране результатов
-  const resExpEl = document.getElementById('res-explanation');
+  // Сбор всех ошибок в один блок
+  let allErrorsHtml = '';
+  for (let i = 1; i <= 8; i++) {
+      if (taskErrors[i]) {
+          allErrorsHtml += taskErrors[i] + '<br>';
+      }
+  }
   if (task9WrongDetails.length > 0) {
-    resExpEl.innerHTML = '<b>💡 Подробный разбор ошибок в итоговом тесте:</b><br><br>' + task9WrongDetails.join('');
-    resExpEl.classList.add('show');
+      allErrorsHtml += '<b>Задание 9 (Итоговый тест):</b><ul>' + task9WrongDetails.join('') + '</ul>';
+  }
+  
+  const resExpEl = document.getElementById('res-explanation');
+  if (allErrorsHtml) {
+      resExpEl.innerHTML = '<b>💡 Подробный разбор ошибок:</b><br><br>' + allErrorsHtml;
+      resExpEl.classList.add('show');
   } else {
-    resExpEl.classList.remove('show');
+      resExpEl.classList.remove('show');
   }
 
   document.getElementById('test-screen').style.display = 'none';
@@ -1429,7 +1353,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initTask4();
   initTask5();
   initTask6();
-  initTask7(); // Теперь эта функция существует и корректно работает
+  initTask7();
   initTask8();
   initTask9();
 });
