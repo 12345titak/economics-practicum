@@ -1,3 +1,14 @@
+Для удобного использования на смартфонах я добавил адаптивную верстку (медиа-запросы) и **режим «клик-перенос»** для заданий 1 и 6, так как стандартное перетаскивание (Drag and Drop) плохо работает на сенсорных экранах.
+
+Теперь на телефоне:
+*   Все блоки выстраиваются в одну колонку.
+*   Кнопки становятся широкими и удобными для нажатия пальцем.
+*   Таблицы можно прокручивать по горизонтали.
+*   Чтобы переместить карточку в Задании 1 или блок в Задании 6, достаточно **нажать на нее (она подсветится оранжевым)**, а затем **нажать на нужную зону**.
+
+Вот полностью обновленный код `index.html`:
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -82,6 +93,9 @@
   .dnd-column h4 { text-align: center; color: #4a5fc1; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
   .card { background: linear-gradient(135deg, #4a5fc1, #5e3d8a); color: #fff; padding: 10px 14px; border-radius: 8px; cursor: grab; font-size: 13px; user-select: none; max-width: 220px; }
   .card.dragging { opacity: 0.4; cursor: grabbing; }
+  
+  /* Подсветка для мобильного клика */
+  .mobile-selected { border: 3px solid #ff9800 !important; box-shadow: 0 0 10px rgba(255, 152, 0, 0.6) !important; }
 
   .tf-list { display: flex; flex-direction: column; gap: 10px; }
   .tf-item { background: #fff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e3e7f0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -95,7 +109,8 @@
   .order-item.dragging { opacity: 0.4; }
   .order-num { width: 28px; height: 28px; background: #4a5fc1; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
 
-  .fin-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+  .table-wrapper { width: 100%; overflow-x: auto; }
+  .fin-table { width: 100%; min-width: 600px; border-collapse: collapse; background: #fff; font-size: 13px; }
   .fin-table th, .fin-table td { padding: 10px; border: 1px solid #e3e7f0; text-align: center; }
   .fin-table th { background: #4a5fc1; color: #fff; }
   .fin-table td:first-child { text-align: left; font-weight: 600; background: #f4f6fb; }
@@ -156,6 +171,50 @@
   .status-msg.success { background: #eafaf1; color: #155724; border: 1px solid #28a745; }
   .status-msg.error { background: #fdecea; color: #721c24; border: 1px solid #dc3545; }
   .status-msg.info { background: #eef2ff; color: #4a5fc1; border: 1px solid #4a5fc1; }
+
+  /* ========================================= */
+  /* МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВНОСТЬ)          */
+  /* ========================================= */
+  @media (max-width: 768px) {
+    body { padding: 10px; }
+    .container { border-radius: 8px; }
+    header { padding: 20px 15px; }
+    header h1 { font-size: 20px; }
+    header p { font-size: 12px; }
+    
+    .start-screen, .choice-screen, .theory-screen, .result-screen { padding: 20px 15px; }
+    .task { padding: 15px; }
+    main { padding: 15px; }
+    
+    /* Навигация и таймер */
+    .timer-bar { flex-direction: column; align-items: flex-start; padding: 10px 15px; }
+    .nav-list { flex-direction: column; gap: 5px; }
+    .nav-list li a { display: block; text-align: center; border-radius: 8px; }
+    
+    /* Задания */
+    .dnd-area, .constructor-area, .matching-area { flex-direction: column; gap: 10px; }
+    .dnd-column, .constructor-pool, .constructor-target, .match-col { min-width: 100%; width: 100%; }
+    .card-pool { min-height: 60px; padding: 10px; }
+    .card, .c-block { max-width: 100%; width: 100%; box-sizing: border-box; }
+    
+    /* Таблица */
+    .table-wrapper { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+    
+    /* Бюджет */
+    .budget-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .budget-row input { width: 100%; text-align: left; }
+    
+    /* Кнопки */
+    .btn { width: 100%; display: block; text-align: center; padding: 12px; box-sizing: border-box; }
+    .choice-buttons { flex-direction: column; }
+    .choice-btn { width: 100%; padding: 15px; box-sizing: border-box; }
+    .tf-buttons { width: 100%; }
+    .tf-buttons button { flex: 1; }
+    
+    /* Ошибки */
+    .error-item { padding: 12px; font-size: 14px; }
+    .result-box { padding: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -292,7 +351,7 @@
       <!-- ЗАДАНИЕ 1 -->
       <section class="task" id="task-1">
         <h3>Задание 1. Собери бизнес-модель <span class="counter" id="counter-1">Размещено: 0/12</span></h3>
-        <p class="desc">Перетащите 12 карточек в соответствующие зоны: <strong>Ресурсы</strong>, <strong>Процессы</strong>, <strong>Результаты</strong>.</p>
+        <p class="desc">Перетащите 12 карточек в соответствующие зоны: <strong>Ресурсы</strong>, <strong>Процессы</strong>, <strong>Результаты</strong>. (На мобильном: нажмите на карточку, затем на зону).</p>
         <div class="card-pool" id="card-pool"></div>
         <div class="dnd-area">
           <div class="dnd-column" data-zone="resources"><h4>🧱 Ресурсы</h4></div>
@@ -325,19 +384,21 @@
       <section class="task" id="task-4">
         <h3>Задание 4. Сравни финансовые инструменты</h3>
         <p class="desc">Отметьте наличие характеристик для каждого инструмента накопления.</p>
-        <table class="fin-table">
-          <thead>
-            <tr>
-              <th>Инструмент</th>
-              <th>Защита от инфляции</th>
-              <th>Доступность средств</th>
-              <th>Наличие риска</th>
-              <th>Гос. страхование (АСВ)</th>
-              <th>Мин. сумма</th>
-            </tr>
-          </thead>
-          <tbody id="fin-tbody"></tbody>
-        </table>
+        <div class="table-wrapper">
+          <table class="fin-table">
+            <thead>
+              <tr>
+                <th>Инструмент</th>
+                <th>Защита от инфляции</th>
+                <th>Доступность средств</th>
+                <th>Наличие риска</th>
+                <th>Гос. страхование (АСВ)</th>
+                <th>Мин. сумма</th>
+              </tr>
+            </thead>
+            <tbody id="fin-tbody"></tbody>
+          </table>
+        </div>
         <button class="btn" onclick="checkTask4()">Проверить</button>
         <div class="feedback" id="fb-4"></div>
       </section>
@@ -354,7 +415,7 @@
       <!-- ЗАДАНИЕ 6 -->
       <section class="task" id="task-6">
         <h3>Задание 6. Собери структуру личного финансового плана</h3>
-        <p class="desc">Перетащите блоки в правильном порядке в целевую область. Лишние блоки оставьте в пуле.</p>
+        <p class="desc">Перетащите блоки в правильном порядке в целевую область. Лишние блоки оставьте в пуле. (На мобильном: нажмите на блок, затем на зону).</p>
         <div class="constructor-area">
           <div class="constructor-pool" id="c-pool"><h4>📦 Доступные блоки</h4></div>
           <div class="constructor-target" id="c-target"><h4>📋 Правильная последовательность</h4></div>
@@ -485,8 +546,18 @@ function initTask1() {
     el.dataset.zone = c.zone; el.dataset.id = 'c1-' + i;
     el.addEventListener('dragstart', e => { el.classList.add('dragging'); e.dataTransfer.setData('text/plain', el.dataset.id); });
     el.addEventListener('dragend', () => { el.classList.remove('dragging'); updateCounter1(); });
+    
+    // Мобильный клик
+    el.addEventListener('click', (e) => {
+        if (e.pointerType === 'mouse') return; // Игнорируем на десктопе
+        const isSelected = el.classList.contains('mobile-selected');
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('mobile-selected'));
+        if (!isSelected) el.classList.add('mobile-selected');
+    });
+    
     pool.appendChild(el);
   });
+  
   document.querySelectorAll('.dnd-column, .card-pool').forEach(zone => {
     zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
     zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
@@ -496,6 +567,17 @@ function initTask1() {
       const card = document.querySelector(`[data-id="${id}"]`);
       if (card) zone.appendChild(card);
       updateCounter1();
+    });
+    
+    // Мобильный клик
+    zone.addEventListener('click', (e) => {
+        if (e.target.classList.contains('card') || e.target.closest('.card')) return;
+        const selected = document.querySelector('.card.mobile-selected');
+        if (selected) {
+            zone.appendChild(selected);
+            selected.classList.remove('mobile-selected');
+            updateCounter1();
+        }
     });
   });
   updateCounter1();
@@ -743,6 +825,15 @@ function initTask6() {
     el.dataset.order = b.order; el.dataset.trash = b.trash; el.dataset.id = 'c6-' + i;
     el.addEventListener('dragstart', e => { el.classList.add('dragging'); e.dataTransfer.setData('text/plain', el.dataset.id); });
     el.addEventListener('dragend', () => el.classList.remove('dragging'));
+    
+    // Мобильный клик
+    el.addEventListener('click', (e) => {
+        if (e.pointerType === 'mouse') return;
+        const isSelected = el.classList.contains('mobile-selected');
+        document.querySelectorAll('.c-block').forEach(c => c.classList.remove('mobile-selected'));
+        if (!isSelected) el.classList.add('mobile-selected');
+    });
+
     pool.appendChild(el);
   });
   ['c-pool', 'c-target'].forEach(id => {
@@ -753,6 +844,16 @@ function initTask6() {
       e.preventDefault(); zone.style.background = '';
       const dragId = e.dataTransfer.getData('text/plain'); const el = document.querySelector(`[data-id="${dragId}"]`);
       if (el) zone.appendChild(el);
+    });
+    
+    // Мобильный клик
+    zone.addEventListener('click', (e) => {
+        if (e.target.classList.contains('c-block') || e.target.closest('.c-block')) return;
+        const selected = document.querySelector('.c-block.mobile-selected');
+        if (selected) {
+            zone.appendChild(selected);
+            selected.classList.remove('mobile-selected');
+        }
     });
   });
 }
@@ -1071,3 +1172,4 @@ window.addEventListener('DOMContentLoaded', () => { initTask1(); initTask2(); in
 </script>
 </body>
 </html>
+```
