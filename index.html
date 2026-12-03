@@ -800,7 +800,7 @@
   'use strict';
 
   // ============ КОНФИГУРАЦИЯ ============
-  const TEACHER_EMAIL = '53843ds@gmail.com';
+  const TEACHER_EMAIL = 'titakovasasa@gmail.com';
   const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + TEACHER_EMAIL;
   const STORAGE_KEY = 'biz_praktikum_sessions';
 
@@ -868,66 +868,53 @@
 
   // ============ ОТПРАВКА EMAIL ============
   async function sendToTeacher(subject, fields) {
-    // Проверяем протокол — FormSubmit не работает при открытии файла напрямую
     if (window.location.protocol === 'file:') {
-      return {
-        ok: false,
-        error: 'Страница открыта как локальный файл (file://). FormSubmit не работает в таком режиме. Разместите файл на хостинге (GitHub Pages, Netlify) или откройте через http://localhost.'
-      };
+      return { ok: false, error: 'Страница открыта как локальный файл (file://). FormSubmit не работает в таком режиме.' };
     }
 
-    // Используем FormData — это самый надёжный формат для FormSubmit.
-    // JSON-запросы FormSubmit часто отклоняет, а FormData принимает всегда.
-    const formData = new FormData();
-    formData.append('_subject', subject);
-    formData.append('_captcha', 'false');
-    formData.append('_template', 'table');
+    // Используем URLSearchParams — это самый надежный формат для FormSubmit
+    const body = new URLSearchParams();
+    body.append('_subject', subject);
+    body.append('_captcha', 'false');
+    body.append('_template', 'table');
+    body.append('_url', window.location.href); // Обязательно для FormSubmit!
+
     for (const key in fields) {
-      formData.append(key, fields[key]);
+      body.append(key, fields[key]);
     }
 
     try {
       const resp = await fetch(FORMSUBMIT_URL, {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        referrerPolicy: 'origin',   // обязательно: FormSubmit проверяет источник
-        body: formData
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Accept': 'application/json'
+        },
+        referrerPolicy: 'origin',
+        body: body
       });
 
-      // Пытаемся прочитать тело ответа — там реальная причина ошибки
       let data = null;
-      try { data = await resp.json(); } catch (e) { /* тело не JSON */ }
+      try { data = await resp.json(); } catch (e) {}
 
-      // Успех: HTTP 200 и в теле нет success:false
-      const isSuccess = resp.ok && data &&
-        data.success !== false && data.success !== 'false';
+      const isSuccess = resp.ok && data && data.success !== false && data.success !== 'false';
       if (isSuccess) {
         return { ok: true, data };
       }
 
-      // Формируем понятное сообщение об ошибке
       let errMsg;
       if (data && data.message) {
         errMsg = data.message;
       } else if (resp.status === 403) {
-        errMsg = 'Форма не активирована. Преподавателю нужно нажать «Activate» в письме от FormSubmit (проверьте папку «Спам» на ' + TEACHER_EMAIL + ').';
-      } else if (resp.status === 404) {
-        errMsg = 'FormSubmit не нашёл форму по адресу ' + FORMSUBMIT_URL + '. Проверьте правильность email получателя.';
-      } else if (resp.status === 422) {
-        errMsg = 'FormSubmit отклонил данные: ' + (data && data.message ? data.message : 'некорректные поля формы.');
+        errMsg = 'Форма не активирована. Нажмите «Activate» в письме от FormSubmit.';
       } else {
-        errMsg = 'HTTP ' + resp.status + (data && data.message ? ': ' + data.message : '');
+        errMsg = 'HTTP ' + resp.status;
       }
-      console.error('FormSubmit error:', { status: resp.status, data, errMsg });
       return { ok: false, error: errMsg };
 
     } catch (e) {
       console.error('Email send failed:', e);
-      // Сетевая ошибка — обычно CORS или блокировка
-      return {
-        ok: false,
-        error: 'Сетевая ошибка: ' + e.message + '. Проверьте соединение или попробуйте другой браузер.'
-      };
+      return { ok: false, error: 'Сетевая ошибка: ' + e.message };
     }
   }
 
@@ -954,8 +941,7 @@
       html = '✅ ' + (text || 'Результат отправлен преподавателю');
     } else {
       cls = 'failed';
-      // Показываем реальную причину, а не общее сообщение
-      html = '⚠️ ' + (text || 'Не удалось отправить результат. Сообщите преподавателю.');
+      html = '⚠️ ' + (text || 'Не удалось отправить результат.');
     }
     const el = document.createElement('div');
     el.className = 'send-status ' + cls;
