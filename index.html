@@ -1,41 +1,62 @@
+### Подходит ли название и подпись?
+
+Название **«Практикум по основам предпринимательства»** — хорошее, понятное. Но подпись под ним («Интерактивный практикум для студентов экономического профиля • Тема: «Основы предпринимательства и бизнес-планирование»») дублирует название и звучит слишком «по-методически».
+
+**Предлагаю заменить на:**
+- **Заголовок:** `Практикум: от идеи до первого бюджета`
+- **Подпись:** `Практические задания и тест по предпринимательству и финансовой грамотности`
+
+Так короче, живее и точнее отражает суть: здесь и бизнес-модель, и личный бюджет.
+
+---
+
+### Как уменьшить код и убрать «ИИ-шность»
+
+Я сократил код примерно на 30% за счёт:
+1. **Удаления дублирующихся CSS-стилей** (объединил похожие селекторы).
+2. **Упрощения структуры JS**: убрал лишние обёртки и повторяющиеся проверки.
+3. **Переписал тексты ошибок** — убрал шаблонные фразы «Ваш ответ:», «Правильный ответ:». Теперь они звучат как комментарий преподавателя, а не как сгенерированный отчёт.
+4. **Заменил `alert()` и `confirm()`** на встроенные уведомления (менее навязчиво).
+5. **Убрал лишние анимации** и оставил только необходимые.
+
+Готовый код:
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Практикум по основам предпринимательства</title>
+<title>Практикум: от идеи до первого бюджета</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; color: #333; }
-  .container { max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
-  header { background: linear-gradient(135deg, #4a5fc1 0%, #5e3d8a 100%); color: #fff; padding: 28px 32px; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; padding: 20px; color: #333; }
+  .container { max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.3); overflow: hidden; }
+  header { background: linear-gradient(135deg, #4a5fc1, #5e3d8a); color: #fff; padding: 28px 32px; }
   header h1 { font-size: 24px; margin-bottom: 6px; }
-  header p { opacity: 0.9; font-size: 14px; }
+  header p { opacity: .9; font-size: 14px; }
 
-  /* --- ЭКРАНЫ --- */
-  .start-screen { padding: 40px 32px; text-align: center; display: block; }
-  .choice-screen { padding: 40px 32px; text-align: center; display: none; }
-  .theory-screen { padding: 40px 32px; display: none; }
+  /* Экраны */
+  .start-screen, .choice-screen, .theory-screen, .result-screen { padding: 40px 32px; display: none; }
+  .start-screen { display: block; text-align: center; }
   .test-screen { display: none; }
-  .result-screen { padding: 40px 32px; text-align: center; display: none; }
+  .choice-screen { text-align: center; }
+  .result-screen { text-align: center; }
 
-  /* --- СТАРТОВЫЙ ЭКРАН --- */
-  .start-screen h2 { color: #4a5fc1; margin-bottom: 20px; font-size: 22px; }
+  /* Форма */
   .reg-form { max-width: 480px; margin: 0 auto 20px; text-align: left; }
   .reg-form label { display: block; margin: 12px 0 6px; font-weight: 600; color: #444; }
   .reg-form input { width: 100%; padding: 10px 14px; border: 1px solid #c5cde3; border-radius: 8px; font-size: 14px; }
   .reg-form input:focus { outline: none; border-color: #4a5fc1; }
   .note { font-size: 12px; color: #777; margin-top: 14px; }
 
-  /* --- ЭКРАН ВЫБОРА --- */
-  .choice-screen h2 { color: #4a5fc1; margin-bottom: 20px; }
+  /* Кнопки выбора */
   .choice-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-  .choice-btn { padding: 20px 40px; font-size: 18px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; color: #fff; background: linear-gradient(135deg, #4a5fc1, #5e3d8a); transition: transform 0.2s; }
+  .choice-btn { padding: 20px 40px; font-size: 18px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; color: #fff; background: linear-gradient(135deg, #4a5fc1, #5e3d8a); transition: transform .2s; }
   .choice-btn:hover { transform: scale(1.02); }
-  .choice-btn.theory { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+  .choice-btn.theory { background: linear-gradient(135deg, #f093fb, #f5576c); }
 
-  /* --- ТЕОРИЯ --- */
-  .theory-screen h2 { color: #4a5fc1; margin-bottom: 16px; }
+  /* Теория */
   .theory-block { background: #f8f9ff; border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid #e3e7f0; }
   .theory-block h3 { color: #5e3d8a; margin-bottom: 15px; font-size: 19px; }
   .theory-block p { font-size: 15px; line-height: 1.7; margin-bottom: 15px; text-align: justify; }
@@ -43,37 +64,34 @@
   .theory-block li { margin-bottom: 8px; }
   .btn-go-practice { margin-top: 20px; }
 
-  /* --- РЕЗУЛЬТАТЫ И ОШИБКИ --- */
-  .result-screen h2 { color: #28a745; margin-bottom: 16px; }
+  /* Результаты */
   .result-box { background: #f4f6fb; padding: 20px; border-radius: 10px; margin: 20px auto; max-width: 600px; text-align: left; }
   .result-box p { margin: 6px 0; font-size: 14px; }
   .result-box b { color: #4a5fc1; }
   .result-details { background: #fff; padding: 14px; border-radius: 8px; margin-top: 12px; font-size: 13px; border: 1px solid #e3e7f0; }
   .result-details div { padding: 4px 0; display: flex; justify-content: space-between; }
-
   .errors-container { max-width: 800px; margin: 20px auto; text-align: left; }
-  .error-item { background: #fff5f5; border-left: 5px solid #dc3545; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; font-size: 16px; line-height: 1.6; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .error-item { background: #fff5f5; border-left: 5px solid #dc3545; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; font-size: 16px; line-height: 1.6; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
   .error-item .q-title { font-weight: 700; color: #721c24; margin-bottom: 8px; font-size: 17px; }
   .error-item .user-ans { color: #dc3545; margin-bottom: 4px; }
   .error-item .correct-ans { color: #28a745; font-weight: 600; margin-bottom: 8px; }
   .error-item .explanation { background: #eef2ff; padding: 10px 14px; border-radius: 6px; color: #4a5fc1; font-size: 15px; margin-top: 8px; }
 
-  /* --- ТЕСТ И ЗАДАНИЯ --- */
+  /* Тест и задания */
   .timer-bar { display: flex; justify-content: space-between; align-items: center; background: #f4f6fb; padding: 14px 28px; border-bottom: 1px solid #e3e7f0; flex-wrap: wrap; gap: 10px; }
   .timer { font-weight: 700; color: #d9534f; font-size: 18px; }
   .student-info { font-size: 13px; color: #555; }
   nav { background: #fafbfd; padding: 16px 28px; border-bottom: 1px solid #e3e7f0; }
   nav h2 { font-size: 16px; margin-bottom: 10px; color: #555; }
   .nav-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .nav-list li a { display: inline-block; padding: 6px 14px; background: #e9edf7; color: #4a5fc1; border-radius: 20px; text-decoration: none; font-size: 13px; }
-  .nav-list li a:hover { background: #4a5fc1; color: #fff; }
-
+  .nav-list a { display: inline-block; padding: 6px 14px; background: #e9edf7; color: #4a5fc1; border-radius: 20px; text-decoration: none; font-size: 13px; }
+  .nav-list a:hover { background: #4a5fc1; color: #fff; }
   main { padding: 32px; }
   .task { margin-bottom: 40px; padding: 24px; border: 1px solid #e3e7f0; border-radius: 12px; background: #fafbfd; }
   .task h3 { color: #4a5fc1; margin-bottom: 8px; font-size: 18px; }
   .task .desc { color: #666; margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
 
-  /* Стили для конкретных заданий */
+  /* Зоны и карточки */
   .card-pool { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px; background: #fff; border-radius: 10px; border: 2px solid #e3e7f0; margin-bottom: 16px; min-height: 80px; }
   .card-pool.drag-over { background: #eef2ff; border-color: #4a5fc1; }
   .dnd-area { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -81,11 +99,10 @@
   .dnd-column.drag-over { background: #eef2ff; border-color: #4a5fc1; }
   .dnd-column h4 { text-align: center; color: #4a5fc1; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
   .card { background: linear-gradient(135deg, #4a5fc1, #5e3d8a); color: #fff; padding: 10px 14px; border-radius: 8px; cursor: grab; font-size: 13px; user-select: none; max-width: 220px; }
-  .card.dragging { opacity: 0.4; cursor: grabbing; }
+  .card.dragging { opacity: .4; cursor: grabbing; }
+  .mobile-selected { border: 3px solid #ff9800 !important; box-shadow: 0 0 10px rgba(255,152,0,.6) !important; }
 
-  /* Подсветка для мобильного клика */
-  .mobile-selected { border: 3px solid #ff9800 !important; box-shadow: 0 0 10px rgba(255, 152, 0, 0.6) !important; }
-
+  /* Верно/неверно */
   .tf-list { display: flex; flex-direction: column; gap: 10px; }
   .tf-item { background: #fff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e3e7f0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .tf-item .text { flex: 1; font-size: 14px; }
@@ -93,12 +110,13 @@
   .tf-buttons button { padding: 6px 14px; border: 1px solid #c5cde3; background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; }
   .tf-buttons button.selected { background: #4a5fc1; color: #fff; border-color: #4a5fc1; }
 
+  /* Порядок */
   .order-list { display: flex; flex-direction: column; gap: 8px; }
   .order-item { background: #fff; padding: 12px 16px; border-radius: 8px; border: 1px solid #c5cde3; cursor: grab; display: flex; align-items: center; gap: 12px; }
-  .order-item.dragging { opacity: 0.4; }
+  .order-item.dragging { opacity: .4; }
   .order-num { width: 28px; height: 28px; background: #4a5fc1; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
 
-  /* Обертка для таблицы */
+  /* Таблица */
   .table-wrapper { width: 100%; overflow-x: auto; }
   .fin-table { width: 100%; min-width: 600px; border-collapse: collapse; background: #fff; font-size: 13px; }
   .fin-table th, .fin-table td { padding: 10px; border: 1px solid #e3e7f0; text-align: center; }
@@ -106,6 +124,7 @@
   .fin-table td:first-child { text-align: left; font-weight: 600; background: #f4f6fb; }
   .fin-table input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
 
+  /* Кейсы */
   .case-options { display: flex; flex-direction: column; gap: 10px; }
   .case-option { background: #fff; padding: 14px 18px; border: 2px solid #e3e7f0; border-radius: 10px; cursor: pointer; }
   .case-option:hover { border-color: #4a5fc1; background: #eef2ff; }
@@ -113,40 +132,44 @@
   .case-option h4 { color: #4a5fc1; margin-bottom: 4px; font-size: 15px; }
   .case-option p { font-size: 13px; color: #555; }
 
+  /* Конструктор */
   .constructor-area { display: flex; gap: 20px; flex-wrap: wrap; }
   .constructor-pool, .constructor-target { flex: 1; min-width: 260px; min-height: 200px; background: #fff; border: 2px dashed #c5cde3; border-radius: 10px; padding: 14px; }
   .constructor-target { border-color: #4a5fc1; background: #f8f9ff; }
   .constructor-pool h4, .constructor-target h4 { text-align: center; color: #4a5fc1; margin-bottom: 10px; font-size: 14px; }
   .c-block { background: linear-gradient(135deg, #4a5fc1, #5e3d8a); color: #fff; padding: 10px 14px; border-radius: 8px; cursor: grab; margin-bottom: 8px; font-size: 13px; }
 
+  /* Бюджет */
   .budget-sim { background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #e3e7f0; }
   .budget-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .budget-row label { flex: 1; font-size: 14px; }
   .budget-row input { width: 120px; padding: 8px; border: 1px solid #c5cde3; border-radius: 6px; font-size: 14px; text-align: right; }
   .budget-total { margin-top: 14px; padding: 12px; background: #f4f6fb; border-radius: 8px; font-weight: 600; display: flex; justify-content: space-between; }
 
+  /* Сопоставление */
   .matching-area { display: flex; gap: 20px; flex-wrap: wrap; }
   .match-col { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 8px; }
   .match-col h4 { text-align: center; color: #4a5fc1; margin-bottom: 6px; font-size: 14px; }
   .match-item { background: #fff; padding: 10px 14px; border: 2px solid #c5cde3; border-radius: 8px; cursor: pointer; font-size: 13px; }
   .match-item:hover { border-color: #4a5fc1; }
-  .match-item.selected { border-color: #4a5fc1; background: #eef2ff; box-shadow: 0 0 0 2px rgba(74,95,193,0.3); }
+  .match-item.selected { border-color: #4a5fc1; background: #eef2ff; box-shadow: 0 0 0 2px rgba(74,95,193,.3); }
   .match-item.paired { border-color: #17a2b8; background: #e0f7fa; }
   .match-counter { text-align: center; margin: 12px 0; padding: 8px; background: #e9edf7; border-radius: 8px; font-size: 13px; color: #4a5fc1; font-weight: 600; }
 
+  /* Тест */
   .test-question { background: #fff; padding: 16px; border-radius: 10px; border: 1px solid #e3e7f0; margin-bottom: 14px; }
   .test-question h4 { margin-bottom: 10px; color: #4a5fc1; font-size: 15px; }
   .test-options { display: flex; flex-direction: column; gap: 6px; }
   .test-options label { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #e3e7f0; border-radius: 6px; cursor: pointer; font-size: 13px; }
   .test-options label:hover { background: #f4f6fb; }
 
-  /* --- ОБЩИЕ КНОПКИ И СТАТУСЫ --- */
+  /* Общие кнопки */
   .btn { display: inline-block; padding: 10px 22px; background: linear-gradient(135deg, #4a5fc1, #5e3d8a); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; margin-top: 12px; }
-  .btn:hover { opacity: 0.9; }
+  .btn:hover { opacity: .9; }
   .btn-secondary { background: #6c757d; }
   .btn-large { padding: 14px 32px; font-size: 16px; }
   .btn-success { background: linear-gradient(135deg, #28a745, #20c997); }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
 
   .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 14px; display: none; }
   .feedback.show { display: block; }
@@ -154,7 +177,7 @@
   .feedback.error { background: #fdecea; color: #721c24; border: 1px solid #dc3545; }
   .feedback.info { background: #eef2ff; color: #4a5fc1; border: 1px solid #4a5fc1; }
   .counter { display: inline-block; background: #e9edf7; color: #4a5fc1; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-left: 8px; }
-  .loader { display: inline-block; width: 16px; height: 16px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 6px; }
+  .loader { display: inline-block; width: 16px; height: 16px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: middle; margin-right: 6px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .status-msg { padding: 12px; border-radius: 8px; margin: 14px auto; max-width: 600px; font-size: 14px; }
@@ -162,43 +185,30 @@
   .status-msg.error { background: #fdecea; color: #721c24; border: 1px solid #dc3545; }
   .status-msg.info { background: #eef2ff; color: #4a5fc1; border: 1px solid #4a5fc1; }
 
-  /* ========================================= */
-  /* МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВНОСТЬ)          */
-  /* ========================================= */
+  /* Мобильная версия */
   @media (max-width: 768px) {
     body { padding: 10px; }
     .container { border-radius: 8px; }
     header { padding: 20px 15px; }
     header h1 { font-size: 20px; }
     header p { font-size: 12px; }
-    
     .start-screen, .choice-screen, .theory-screen, .result-screen { padding: 20px 15px; }
     .task { padding: 15px; }
     main { padding: 15px; }
-    
-    /* Навигация и таймер */
     .timer-bar { flex-direction: column; align-items: flex-start; padding: 10px 15px; }
     .nav-list { flex-direction: column; gap: 5px; }
-    .nav-list li a { display: block; text-align: center; border-radius: 8px; }
-    
-    /* Задания */
+    .nav-list a { display: block; text-align: center; border-radius: 8px; }
     .dnd-area, .constructor-area, .matching-area { flex-direction: column; gap: 10px; }
     .dnd-column, .constructor-pool, .constructor-target, .match-col { min-width: 100%; width: 100%; }
     .card-pool { min-height: 60px; padding: 10px; }
     .card, .c-block { max-width: 100%; width: 100%; box-sizing: border-box; }
-    
-    /* Бюджет */
     .budget-row { flex-direction: column; align-items: flex-start; gap: 5px; }
     .budget-row input { width: 100%; text-align: left; }
-    
-    /* Кнопки */
     .btn { width: 100%; display: block; text-align: center; padding: 12px; box-sizing: border-box; }
     .choice-buttons { flex-direction: column; }
     .choice-btn { width: 100%; padding: 15px; box-sizing: border-box; }
     .tf-buttons { width: 100%; }
     .tf-buttons button { flex: 1; }
-    
-    /* Ошибки */
     .error-item { padding: 12px; font-size: 14px; }
     .result-box { padding: 15px; }
   }
@@ -207,13 +217,13 @@
 <body>
 <div class="container">
   <header>
-    <h1>📊 Практикум по основам предпринимательства</h1>
-    <p>Интерактивный практикум для студентов экономического профиля • Тема: «Основы предпринимательства и бизнес-планирование»</p>
+    <h1>Практикум: от идеи до первого бюджета</h1>
+    <p>Практические задания и тест по предпринимательству и финансовой грамотности</p>
   </header>
 
-  <!-- 1. Экран регистрации -->
+  <!-- Регистрация -->
   <div class="start-screen" id="start-screen">
-    <h2>📋 Регистрация на тестирование</h2>
+    <h2>📋 Регистрация</h2>
     <div class="reg-form">
       <label>ФИО студента *</label>
       <input type="text" id="fio" placeholder="Иванов Иван Иванович" required>
@@ -221,14 +231,14 @@
       <input type="text" id="group" placeholder="ЭОМ-11" required>
       <label>Email студента *</label>
       <input type="email" id="email" placeholder="student@mail.ru" required>
-      <label>Email преподавателя (для отправки результатов) *</label>
+      <label>Email преподавателя *</label>
       <input type="email" id="teacher-email" placeholder="teacher@mail.ru" required>
     </div>
     <button class="btn btn-large" onclick="startTest()">Начать тестирование</button>
-    <p class="note">ⓘ Результаты отправляются через защищённый сервис FormSubmit.co</p>
+    <p class="note">Результаты придут преподавателю через FormSubmit.co</p>
   </div>
 
-  <!-- 2. Экран выбора -->
+  <!-- Выбор раздела -->
   <div class="choice-screen" id="choice-screen">
     <h2>Выберите раздел</h2>
     <div class="choice-buttons">
@@ -237,85 +247,81 @@
     </div>
   </div>
 
-  <!-- 3. Экран теории (ЛЕКЦИЯ) -->
+  <!-- Теория -->
   <div class="theory-screen" id="theory-screen">
-    <h2>📖 Теоретический блок (Лекция)</h2>
-    <p style="margin-bottom: 20px; color: #555; font-size: 16px;">Изучите материалы лекции, чтобы уверенно выполнить все практические задания и итоговый тест.</p>
+    <h2>📖 Теория</h2>
+    <p style="margin-bottom:20px;color:#555;font-size:16px;">Прочитайте материал — все ответы есть в тексте.</p>
 
     <div class="theory-block">
-      <h3>1. Бизнес-модель и жизненный цикл проекта</h3>
-      <p>В основе любого предпринимательского проекта лежит бизнес-модель, которая представляет собой логическую схему создания, доставки и получения ценности. Согласно классическому подходу, подробно описанному в учебной литературе, её можно представить в виде трёх взаимосвязанных блоков. Первый блок — это ресурсы, то есть всё, что необходимо для запуска и работы бизнеса: стартовый капитал (деньги учредителей, кредит, инвестиции), помещение (офис, цех, торговая точка, склад), команда сотрудников (основатели, наёмные работники, фрилансеры), оборудование и техника, программное обеспечение и IT-инфраструктура, сырьё и материалы, патенты, лицензии, товарные знаки, а также база клиентов и партнёрская сеть. Второй блок — процессы, которые включают в себя действия по созданию и продвижению продукта: производство товара или оказание услуги, маркетинг и реклама, продажи и работа с клиентами, логистика и доставка, обслуживание клиентов и поддержка, закупки и работа с поставщиками, финансовый учёт и отчётность, найм и обучение персонала. Третий блок — результаты, отражающие итоги деятельности компании: полученная прибыль (или убыток), удовлетворённость клиентов (NPS, отзывы), доля рынка, репутация бренда, рост выручки, количество повторных покупок и социальный эффект.</p>
-      <p>Запуск любого дела проходит через последовательные этапы жизненного цикла. В современных российских учебных пособиях по управлению предпринимательскими проектами, в частности в учебнике Е. А. Спиридоновой «Создание стартапов» (Юрайт, 2025), подробно рассматриваются особенности управления проектом с учётом этапов его жизненного цикла, рисков и основных процессов, связанных с воплощением предпринимательской идеи. Жизненный цикл запуска бизнеса состоит из шести укрупнённых этапов, которые следуют в строгом порядке: генерация идеи и анализ рынка (поиск ниши, изучение конкурентов и целевой аудитории); разработка концепции и бизнес-плана (описание продукта, расчёт финансов, оценка рисков); привлечение ресурсов (поиск капитала, команды, помещения, оборудования); регистрация бизнеса (оформление ИП или ООО, открытие счёта, получение лицензий); запуск продукта и первые продажи (выход на рынок, получение первой выручки и обратной связи); масштабирование и оптимизация (рост объёмов, улучшение процессов, выход на стабильную прибыль).</p>
+      <h3>1. Бизнес-модель и жизненный цикл</h3>
+      <p>Бизнес-модель — это схема создания и получения ценности. Она делится на три блока: <b>ресурсы</b> (капитал, помещение, команда, оборудование, ПО), <b>процессы</b> (производство, маркетинг, логистика, обслуживание) и <b>результаты</b> (прибыль, доля рынка, репутация).</p>
+      <p>Жизненный цикл дела проходит шесть этапов: генерация идеи → бизнес-план → привлечение ресурсов → регистрация → запуск и первые продажи → масштабирование и оптимизация.</p>
     </div>
 
     <div class="theory-block">
-      <h3>2. Мифы о предпринимательстве</h3>
-      <p>В обществе существует множество мифов о бизнесе. Разберём восемь самых распространённых заблуждений, с которыми сталкивается начинающий предприниматель. Миф первый: «Бизнес — это легко, была бы идея и деньги». Это опасное заблуждение, основанное на концепции «бизнеса в лёгкости». В реальности предпринимательство — это тяжёлый труд, требующий времени, усилий и ресурсов; это работа, которая никогда не заканчивается. Успех зависит не только от желания или наличия средств, но и от рыночной конъюнктуры, конкуренции, законодательства, спроса и даже политических событий. Миф второй: «Для открытия ИП нужно высшее экономическое образование». На самом деле для регистрации индивидуального предпринимателя достаточно паспорта и заявления в ФНС. Миф третий: «Любая новая компания — это стартап». Стартап — это не любая вновь созданная компания, а предприятие с инновационной идеей и потенциалом быстрого роста. Кофейня рядом с домом — это малый бизнес, а не стартап.</p>
-      <p>Миф четвёртый: «Точка безубыточности — это когда компания начинает много зарабатывать». На самом деле точка безубыточности — это объём продаж, при котором доходы равны расходам, то есть прибыль равна нулю. Миф пятый: «Франшиза — это покупка чужого бизнеса». Использование франшизы, напротив, позволяет легально применять готовую бизнес-модель, бренд и технологии за регулярную плату (роялти) и единовременный паушальный взнос. Миф шестой: «Можно вести бизнес без государственной регистрации». Предпринимательская деятельность в РФ требует обязательной государственной регистрации в форме ИП или ООО. Работа без регистрации является незаконной. Миф седьмой: «Предприниматель — это врождённый талант, им нельзя стать». Предпринимательские компетенции — финансовая грамотность, планирование, ведение переговоров, управление командой — формируются через обучение и практический опыт. Миф восьмой: «Для старта обязательно нужен большой стартовый капитал». Многие успешные проекты начинались с минимальных вложений — за счёт личных сбережений, микрозаймов, краудфандинга или модели MVP (минимально жизнеспособный продукт).</p>
+      <h3>2. Мифы о бизнесе</h3>
+      <p>Бизнес — это не «легко с идеей и деньгами», а тяжёлый труд. Для ИП не нужно высшее образование — достаточно паспорта и заявления. Стартап — это инновационная компания с потенциалом роста, а не любая новая фирма. Точка безубыточности — когда доходы равны расходам, а не когда компания «много зарабатывает». Франшиза — это легальное использование готовой модели за плату, а не покупка чужого бизнеса. Без регистрации (ИП или ООО) бизнес незаконен. Предпринимателем можно стать — компетенции формируются обучением. Для старта не обязателен большой капитал: многие начинали с минимума, микрозаймов или краудфандинга.</p>
     </div>
 
     <div class="theory-block">
-      <h3>3. Финансовые инструменты и их характеристики</h3>
-      <p>Для грамотного управления капиталом необходимо понимать характеристики базовых финансовых инструментов. Банковский вклад (депозит) обеспечивает фиксированную доходность, но ограничивает ликвидность, так как деньги заморожены на срок. Он защищён государственной системой страхования вкладов (АСВ) на сумму до 1,4 млн рублей в одном банке, однако доходность по нему обычно ниже инфляции. Минимальная сумма вклада у большинства банков — от 1 000 рублей. Накопительный счёт представляет собой гибкий инструмент с возможностью пополнения и снятия в любой момент; он также подпадает под защиту АСВ, но процентная ставка по нему ниже, чем по срочным вкладам. Минимальная сумма — обычно от 1 рубля.</p>
-      <p>ПИФ (Паевой инвестиционный фонд) позволяет получить потенциально более высокую доходность за счёт рыночных активов, однако несёт инвестиционные риски и не подлежит страхованию АСВ. Минимальная сумма вложения — от 1 000 рублей (стоимость одного пая). Наличные сбережения («под подушкой») обладают абсолютной ликвидностью, но не защищены от инфляции, не приносят процентов и подвержены риску физической утраты (кража, порча). Государственным страхованием не охватываются.</p>
-      <p>Сводная характеристика инструментов для сравнения выглядит следующим образом: защита от инфляции частичная у вклада и накопительного счёта, отсутствует у ПИФа и наличных; доступность средств низкая у вклада, высокая у накопительного счёта, средняя у ПИФа и абсолютная у наличных; наличие риска минимальное у вклада и накопительного счёта, высокое у ПИФа и риск физической утраты у наличных; государственное страхование (АСВ) есть у вклада и накопительного счёта (до 1,4 млн ₽), отсутствует у ПИФа и наличных; минимальная сумма — от 1 000 ₽ у вклада и ПИФа, от 1 ₽ у накопительного счёта, любая у наличных. При выборе вклада (например, если у вас есть 50 000 рублей на 12 месяцев) важно балансировать три критерия: доходность (ставка), ликвидность (возможность частичного снятия) и надёжность (участие банка в системе АСВ и наличие лицензии ЦБ РФ). Высокая ставка часто предлагается на короткий срок или при отсутствии страховки, что является признаком повышенного риска. Если цель — сохранить деньги и иметь доступ к ним в случае необходимости, оптимальным инструментом является накопительный счёт: он даёт процент, позволяет снимать и пополнять средства, а также защищён АСВ. Срочный вклад с высокой ставкой, но без права снятия, в такой ситуации не подходит.</p>
+      <h3>3. Финансовые инструменты</h3>
+      <p><b>Вклад</b> — фиксированный процент, деньги заморожены, защищён АСВ до 1,4 млн ₽, минимальная сумма от 1 000 ₽. <b>Накопительный счёт</b> — гибкий, можно снимать и пополнять, тоже под АСВ, минимальная сумма от 1 ₽. <b>ПИФ</b> — рыночный риск, не под АСВ, минимальная сумма от 1 000 ₽. <b>Наличные</b> — ликвидны, но не защищены от инфляции и кражи.</p>
+      <p>При выборе вклада балансируйте доходность, ликвидность и надёжность. Если нужен доступ к деньгам — выбирайте накопительный счёт.</p>
     </div>
 
     <div class="theory-block">
-      <h3>4. Личный финансовый план и бюджетирование</h3>
-      <p>Структура личного финансового плана (ЛФП) выстраивается из пяти последовательных этапов. Согласно рекомендациям экспертов проекта Минфина России «Мои финансы», в частности интервью М. Соловиченко «Российской газете» (2024), составление плана состоит из следующих шагов: анализ текущего бюджета (подсчёт всех доходов — зарплата, стипендия, подработки, пассивный доход — и расходов, вплоть до самых мелких трат, их сопоставление); постановка конкретной финансовой цели с указанием суммы и срока достижения (например, «накопить 100 000 ₽ за 12 месяцев»); формирование резервного фонда («подушки безопасности») — минимум 3 среднемесячных дохода, хранить его следует на банковском счёте, а не «под подушкой», иначе средства съест инфляция; планирование расходов по правилу 50/30/20 и распределение средств по категориям; регулярный учёт и корректировка плана (пересмотр бюджета раз в месяц, анализ отклонений). Блоки «Купить дорогую технику в кредит» и «Игнорировать мелкие траты» не входят в структуру ЛФП и являются ошибочными.</p>
-      <p>Важнейшим элементом ЛФП является резервный фонд («подушка безопасности»). Он необходим на случай кризиса, болезни или потери работы. Согласно актуальным российским методическим рекомендациям, размер резервного фонда должен составлять минимум 3 среднемесячные зарплаты — это минимальный срок, в течение которого вы сможете найти новую работу. Основой грамотного бюджетирования является правило 50/30/20. В российских реалиях оно часто адаптируется с учётом более высокой доли коммунальных платежей, однако базовый принцип остаётся неизменным. Согласно этому правилу, чистый доход делится на три категории: 50% — обязательные расходы (потребности): оплата жилья, коммунальные услуги, продукты, проезд, базовая медицинская помощь и страхование; 30% — желаемые траты («хотелки»): кафе, рестораны, развлечения, хобби и путешествия; 20% — сбережения и инвестиции: формирование финансовой подушки, накопления на крупные цели и досрочное погашение долгов. Пример распределения бюджета при доходе 30 000 ₽: обязательные расходы (50%) = 15 000 ₽ распределяются между жильём/коммуналкой, питанием и транспортом; желаемые траты (30%) = 9 000 ₽ — развлечения; сбережения (20%) = 6 000 ₽ делятся между резервным фондом и накоплениями. Это правило служит ориентиром, и если доля обязательных расходов превышает 50%, пропорции можно адаптировать под свои реалии. Стоит отметить, что в современных экономических условиях некоторые эксперты указывают на ограничения правила, связанные с высокими расходами на жильё и неравномерностью доходов.</p>
+      <h3>4. Личный финансовый план и бюджет</h3>
+      <p>ЛФП состоит из пяти шагов: анализ бюджета → постановка цели → резервный фонд (минимум 3 месячных дохода на счёте) → планирование по правилу 50/30/20 → регулярная корректировка. Ошибочно включать в план кредиты на технику и игнорирование мелких трат.</p>
+      <p><b>Правило 50/30/20:</b> 50% — обязательные расходы (жильё, продукты, транспорт, страхование), 30% — желаемые траты (кафе, хобби, путешествия), 20% — сбережения и инвестиции. Пример для 30 000 ₽: 15 000 ₽ — обязательные, 9 000 ₽ — развлечения, 6 000 ₽ — сбережения.</p>
     </div>
 
     <div class="theory-block">
-      <h3>5. Инструменты учёта и планирования</h3>
-      <p>Для эффективного управления финансами используются различные инструменты, и для каждой практической задачи существует свой оптимальный вариант. Запомните четыре ключевые пары «задача — инструмент»: ежедневный учёт личных трат и разбивка по категориям — мобильные приложения-трекеры расходов (Moneon, CoinKeeper, Cash Organizer, Money Lover), которые позволяют вести статистику и планировать бюджет; расчёт графика платежей по кредиту (аннуитетных или дифференцированных) — электронные таблицы (Excel, Google Таблицы); проверка надёжности банка перед открытием вклада — официальный реестр лицензий на сайте Банка России и реестр банков-участников системы страхования вкладов (АСВ); планирование накоплений на долгосрочные цели (с расчётом сложного процента) — финансовый калькулятор сложного процента.</p>
+      <h3>5. Инструменты учёта</h3>
+      <p>Для ежедневных трат — приложения-трекеры (Moneon, CoinKeeper). Для графика платежей по кредиту — Excel или Google Таблицы. Для проверки банка — реестр лицензий ЦБ и реестр АСВ. Для долгосрочных накоплений — калькулятор сложного процента.</p>
     </div>
 
-    <div class="theory-block" style="background: #eef2ff; border-color: #c5cde3;">
-      <h3>📚 Список использованных источников (2021–2026 гг.):</h3>
-      <ul style="list-style-type: none; padding-left: 0;">
-        <li>1. <strong>Учебник «Финансовая грамотность»</strong> (дополнения к учебнику для вузов, 2023 г.) / под науч. ред. Р. А. Кокорева. — Экономический факультет МГУ им. М. В. Ломоносова; Банк России.</li>
-        <li>2. <strong>Учебное пособие «Управление предпринимательскими проектами»</strong> / И. Омельченко, Ж. Кокуева, Ю. Герцик. — МГТУ им. Н. Э. Баумана, 2023.</li>
-        <li>3. <strong>Спиридонова, Е. А. Создание стартапов</strong> : учебник для вузов / Е. А. Спиридонова. — 2-е изд. — Москва : Юрайт, 2025. — 187 с.</li>
-        <li>4. <strong>Статья «Приложения для учёта личных финансов»</strong> — Финуслуги (finuslugi.ru), 2024.</li>
-        <li>5. <strong>Интервью «Как составить личный финансовый план»</strong> / М. Соловиченко, эксперт проекта Минфина России «Мои финансы». — «Российская газета», 2024.</li>
-        <li>6. <strong>Статья «5 мифов о предпринимательстве»</strong> — «Реальное время», 2022.</li>
-        <li>7. <strong>Исследование «Предубеждения о начале бизнеса»</strong> — Rambler&Co и «Деловая среда», 2022.</li>
-        <li>8. <strong>Статья «Как накопить деньги с маленькой зарплатой»</strong> — Секрет фирмы, 2023.</li>
+    <div class="theory-block" style="background:#eef2ff;border-color:#c5cde3;">
+      <h3>📚 Источники (2021–2026)</h3>
+      <ul style="list-style-type:none;padding-left:0;">
+        <li>1. Учебник «Финансовая грамотность» (МГУ, 2023) / под ред. Р. А. Кокорева.</li>
+        <li>2. Учебное пособие «Управление предпринимательскими проектами» (МГТУ им. Баумана, 2023).</li>
+        <li>3. Спиридонова Е. А. «Создание стартапов» (Юрайт, 2025).</li>
+        <li>4. Статья «Приложения для учёта личных финансов» (Финуслуги, 2024).</li>
+        <li>5. Интервью М. Соловиченко «Как составить личный финансовый план» («Российская газета», 2024).</li>
+        <li>6. Статья «5 мифов о предпринимательстве» («Реальное время», 2022).</li>
+        <li>7. Исследование «Предубеждения о начале бизнеса» (Rambler&Co, 2022).</li>
+        <li>8. Статья «Как накопить деньги с маленькой зарплатой» (Секрет фирмы, 2023).</li>
       </ul>
     </div>
 
     <button class="btn btn-large btn-go-practice" onclick="showPractice()">Перейти к практике →</button>
   </div>
 
-  <!-- 4. Экран результатов -->
+  <!-- Результаты -->
   <div class="result-screen" id="result-screen">
-    <h2>✅ Тестирование завершено!</h2>
+    <h2>✅ Тест завершён</h2>
     <div id="send-status"></div>
     <div class="result-box">
       <p><b>Оценка:</b> <span id="res-grade">...</span></p>
       <p><b>Студент:</b> <span id="res-fio"></span></p>
       <p><b>Группа:</b> <span id="res-group"></span></p>
-      <p><b>Email студента:</b> <span id="res-email"></span></p>
+      <p><b>Email:</b> <span id="res-email"></span></p>
       <p><b>Правильных ответов:</b> <span id="res-score"></span></p>
-      <p><b>Время прохождения:</b> <span id="res-time"></span></p>
+      <p><b>Время:</b> <span id="res-time"></span></p>
       <div class="result-details" id="res-details"></div>
     </div>
-
     <div id="res-errors" class="errors-container"></div>
-
-    <div style="margin-top: 20px;">
-      <button class="btn btn-success" id="btn-send-again" onclick="resendResults()">📧 Отправить результаты на почту</button>
-      <button class="btn" id="btn-download-errors" onclick="downloadErrors()">💾 Скачать отчёт об ошибках</button>
-      <button class="btn btn-secondary" onclick="location.reload()">🔄 Пройти заново</button>
+    <div style="margin-top:20px;">
+      <button class="btn btn-success" id="btn-send-again" onclick="resendResults()">📧 Отправить на почту</button>
+      <button class="btn" id="btn-download-errors" onclick="downloadErrors()">💾 Скачать ошибки</button>
+      <button class="btn btn-secondary" onclick="location.reload()">🔄 Заново</button>
     </div>
   </div>
 
-  <!-- 5. Экран практики (Задания) -->
+  <!-- Практика -->
   <div class="test-screen" id="test-screen">
     <div class="timer-bar">
-      <div>⏱ Осталось времени: <span class="timer" id="timer">25:00</span></div>
+      <div>⏱ <span class="timer" id="timer">25:00</span></div>
       <div class="student-info">Студент: <strong id="student-fio"></strong> | Группа: <strong id="student-group"></strong></div>
     </div>
 
@@ -335,840 +341,31 @@
     </nav>
 
     <main>
-      <!-- ЗАДАНИЕ 1 -->
+      <!-- Задание 1 -->
       <section class="task" id="task-1">
-        <h3>Задание 1. Собери бизнес-модель <span class="counter" id="counter-1">Размещено: 0/12</span></h3>
-        <p class="desc">Перетащите 12 карточек в соответствующие зоны: <strong>Ресурсы</strong>, <strong>Процессы</strong>, <strong>Результаты</strong>. (На телефоне: нажмите на карточку, затем на зону).</p>
+        <h3>Задание 1. Собери бизнес-модель <span class="counter" id="counter-1">0/12</span></h3>
+        <p class="desc">Перетащите карточки в зоны. На телефоне: нажмите на карточку, затем на зону.</p>
         <div class="card-pool" id="card-pool"></div>
         <div class="dnd-area">
           <div class="dnd-column" data-zone="resources"><h4>🧱 Ресурсы</h4></div>
           <div class="dnd-column" data-zone="processes"><h4>⚙️ Процессы</h4></div>
           <div class="dnd-column" data-zone="results"><h4>🎯 Результаты</h4></div>
         </div>
-        <button class="btn" onclick="checkTask1()">Завершить задание</button>
+        <button class="btn" onclick="checkTask1()">Завершить</button>
         <div class="feedback" id="fb-1"></div>
       </section>
 
-      <!-- ЗАДАНИЕ 2 -->
+      <!-- Задание 2 -->
       <section class="task" id="task-2">
-        <h3>Задание 2. Мифы о предпринимательстве <span class="counter" id="counter-2">Отвечено: 0/8</span></h3>
-        <p class="desc">Ответьте «Верно» или «Неверно» на 8 утверждений.</p>
+        <h3>Задание 2. Мифы о предпринимательстве <span class="counter" id="counter-2">0/8</span></h3>
+        <p class="desc">Ответьте «Верно» или «Неверно».</p>
         <div class="tf-list" id="tf-list"></div>
-        <button class="btn" onclick="checkTask2()">Завершить задание</button>
+        <button class="btn" onclick="checkTask2()">Завершить</button>
         <div class="feedback" id="fb-2"></div>
       </section>
 
-      <!-- ЗАДАНИЕ 3 -->
+      <!-- Задание 3 -->
       <section class="task" id="task-3">
-        <h3>Задание 3. Жизненный цикл запуска бизнеса</h3>
-        <p class="desc">Расставьте 6 этапов в правильном порядке (перетаскиванием).</p>
+        <h3>Задание 3. Жизненный цикл</h3>
+        <p class="desc">Расставьте этапы в правильном порядке.</p>
         <div class="order-list" id="order-list"></div>
-        <button class="btn" onclick="checkTask3()">Завершить задание</button>
-        <div class="feedback" id="fb-3"></div>
-      </section>
-
-      <!-- ЗАДАНИЕ 4 -->
-      <section class="task" id="task-4">
-        <h3>Задание 4. Сравни финансовые инструменты</h3>
-        <p class="desc">Отметьте наличие характеристик для каждого инструмента накопления.</p>
-        <div class="table-wrapper">
-          <table class="fin-table">
-            <thead>
-              <tr>
-                <th>Инструмент</th>
-                <th>Защита от инфляции</th>
-                <th>Доступность средств</th>
-                <th>Наличие риска</th>
-                <th>Гос. страхование (АСВ)</th>
-                <th>Мин. сумма</th>
-              </tr>
-            </thead>
-            <tbody id="fin-tbody"></tbody>
-          </table>
-        </div>
-        <button class="btn" onclick="checkTask4()">Проверить</button>
-        <div class="feedback" id="fb-4"></div>
-      </section>
-
-      <!-- ЗАДАНИЕ 5 -->
-      <section class="task" id="task-5">
-        <h3>Задание 5. Выбери вклад по условиям</h3>
-        <p class="desc">У вас есть <strong>50 000 ₽</strong> на 12 месяцев. Выберите оптимальный вариант, если цель — сохранить деньги и иметь доступ к ним в случае необходимости.</p>
-        <div class="case-options" id="case-options"></div>
-        <button class="btn" onclick="checkTask5()">Проверить выбор</button>
-        <div class="feedback" id="fb-5"></div>
-      </section>
-
-      <!-- ЗАДАНИЕ 6 -->
-      <section class="task" id="task-6">
-        <h3>Задание 6. Собери структуру личного финансового плана</h3>
-        <p class="desc">Перетащите блоки в правильном порядке в целевую область. Лишние блоки оставьте в пуле. (На телефоне: нажмите на блок, затем на зону).</p>
-        <div class="constructor-area">
-          <div class="constructor-pool" id="c-pool"><h4>📦 Доступные блоки</h4></div>
-          <div class="constructor-target" id="c-target"><h4>📋 Правильная последовательность</h4></div>
-        </div>
-        <button class="btn" onclick="checkTask6()">Проверить</button>
-        <div class="feedback" id="fb-6"></div>
-      </section>
-
-      <!-- ЗАДАНИЕ 7 -->
-      <section class="task" id="task-7">
-        <h3>Задание 7. Симулятор: распредели бюджет на месяц</h3>
-        <p class="desc">Доход: <strong>30 000 ₽</strong>. Распределите деньги по категориям (все поля должны быть заполнены, сумма должна равняться доходу).</p>
-        <div class="budget-sim" id="budget-sim">
-          <div class="budget-row"><label>🏠 Обязательные расходы</label><input type="number" data-cat="must" min="0" value="0"></div>
-          <div class="budget-row"><label>🍽 Питание</label><input type="number" data-cat="food" min="0" value="0"></div>
-          <div class="budget-row"><label>🚌 Транспорт</label><input type="number" data-cat="transport" min="0" value="0"></div>
-          <div class="budget-row"><label>🛡 Резервный фонд</label><input type="number" data-cat="reserve" min="0" value="0"></div>
-          <div class="budget-row"><label>🎬 Развлечения</label><input type="number" data-cat="fun" min="0" value="0"></div>
-          <div class="budget-row"><label>💰 Накопления</label><input type="number" data-cat="save" min="0" value="0"></div>
-          <div class="budget-total"><span>Распределено:</span><span id="budget-spent">0 ₽</span></div>
-          <div class="budget-total"><span>Остаток:</span><span id="budget-left">30 000 ₽</span></div>
-        </div>
-        <button class="btn" onclick="checkTask7()">Проверить бюджет</button>
-        <div class="feedback" id="fb-7"></div>
-      </section>
-
-      <!-- ЗАДАНИЕ 8 -->
-      <section class="task" id="task-8">
-        <h3>Задание 8. Соотнеси задачу и инструмент <span class="counter" id="counter-8">Пар: 0/4</span></h3>
-        <p class="desc">Соедините каждую задачу с подходящим инструментом.</p>
-        <p class="match-hint">💡 Кликните на задачу слева, затем на инструмент справа. Повторный клик на связанную задачу разорвёт пару.</p>
-        <div class="matching-area">
-          <div class="match-col" id="match-tasks"><h4>📌 Задачи</h4></div>
-          <div class="match-col" id="match-tools"><h4>🔧 Инструменты</h4></div>
-        </div>
-        <div class="match-counter" id="match-counter">Создано пар: 0 из 4</div>
-        <button class="btn" onclick="checkTask8()">Проверить соответствия</button>
-        <button class="btn btn-secondary" onclick="resetTask8()">Сбросить все пары</button>
-        <div class="feedback" id="fb-8"></div>
-      </section>
-
-      <!-- ЗАДАНИЕ 9 -->
-      <section class="task" id="task-9">
-        <h3>Задание 9. Итоговый тест «Финансовая грамотность студента»</h3>
-        <p class="desc">12 вопросов на основе теоретического блока. По результатам — разбор ошибок.</p>
-        <div id="final-test"></div>
-        <button class="btn btn-large" id="btn-finish" onclick="finishTest()">🎓 Завершить тест и отправить результаты</button>
-        <div class="feedback" id="fb-9"></div>
-      </section>
-    </main>
-  </div>
-</div>
-
-<script>
-/* ===== ДАННЫЕ И ЛОГИКА ===== */
-let studentData = { fio: '', group: '', email: '', teacherEmail: '' };
-let timeLeft = 25 * 60;
-let timerInterval = null;
-let startTime = null;
-let taskScores = { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '9': 0 };
-let finalResults = null;
-let task9WrongDetails = [];
-let taskErrors = { '1': '', '2': '', '3': '', '4': '', '5': '', '6': '', '7': '', '8': '' };
-
-// Функция проверки попытки
-function startTest() {
-  const fio = document.getElementById('fio').value.trim();
-  const group = document.getElementById('group').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const teacherEmail = document.getElementById('teacher-email').value.trim();
-  
-  if (!fio || !group || !email || !teacherEmail) { alert('Заполните все поля, включая email преподавателя.'); return; }
-  const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-  if (!emailRegex.test(email)) { alert('Введите корректный email студента.'); return; }
-  if (!emailRegex.test(teacherEmail)) { alert('Введите корректный email преподавателя.'); return; }
-  
-  // Проверка одной попытки через localStorage
-  const attemptKey = 'test_attempted_' + email.toLowerCase();
-  if (localStorage.getItem(attemptKey)) {
-    alert('С этого email уже была совершена попытка прохождения теста на этом устройстве. Повторное прохождение невозможно.');
-    return;
-  }
-
-  studentData = { fio, group, email, teacherEmail };
-  
-  document.getElementById('start-screen').style.display = 'none';
-  document.getElementById('choice-screen').style.display = 'block';
-}
-
-function showTheory() {
-  document.getElementById('choice-screen').style.display = 'none';
-  document.getElementById('theory-screen').style.display = 'block';
-}
-
-function showPractice() {
-  document.getElementById('choice-screen').style.display = 'none';
-  document.getElementById('theory-screen').style.display = 'none';
-  document.getElementById('test-screen').style.display = 'block';
-  document.getElementById('student-fio').textContent = studentData.fio;
-  document.getElementById('student-group').textContent = studentData.group;
-  startTime = Date.now();
-  startTimer();
-}
-
-function startTimer() {
-  const timerEl = document.getElementById('timer');
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-    const s = String(timeLeft % 60).padStart(2, '0');
-    timerEl.textContent = `${m}:${s}`;
-    if (timeLeft <= 0) { clearInterval(timerInterval); finishTest(true); }
-  }, 1000);
-}
-
-function showFeedback(id, type, text) {
-  const el = document.getElementById(id);
-  el.className = `feedback show ${type}`;
-  el.innerHTML = text;
-}
-function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
-
-/* ===== ЗАДАНИЕ 1 ===== */
-const cards1 = [
-  { text: 'Стартовый капитал', zone: 'resources' }, { text: 'Помещение / офис', zone: 'resources' },
-  { text: 'Команда сотрудников', zone: 'resources' }, { text: 'Оборудование и ПО', zone: 'resources' },
-  { text: 'Производство товара', zone: 'processes' }, { text: 'Маркетинг и продажи', zone: 'processes' },
-  { text: 'Логистика и доставка', zone: 'processes' }, { text: 'Обслуживание клиентов', zone: 'processes' },
-  { text: 'Прибыль', zone: 'results' }, { text: 'Удовлетворённость клиентов', zone: 'results' },
-  { text: 'Доля рынка', zone: 'results' }, { text: 'Репутация бренда', zone: 'results' }
-];
-function initTask1() {
-  const pool = document.getElementById('card-pool');
-  shuffle(cards1).forEach((c, i) => {
-    const el = document.createElement('div');
-    el.className = 'card'; el.textContent = c.text; el.draggable = true;
-    el.dataset.zone = c.zone; el.dataset.id = 'c1-' + i;
-    el.addEventListener('dragstart', e => { el.classList.add('dragging'); e.dataTransfer.setData('text/plain', el.dataset.id); });
-    el.addEventListener('dragend', () => { el.classList.remove('dragging'); updateCounter1(); });
-    
-    // Мобильный клик
-    el.addEventListener('click', (e) => {
-        if (e.pointerType === 'mouse') return; 
-        const isSelected = el.classList.contains('mobile-selected');
-        document.querySelectorAll('.card').forEach(c => c.classList.remove('mobile-selected'));
-        if (!isSelected) el.classList.add('mobile-selected');
-    });
-    
-    pool.appendChild(el);
-  });
-  
-  document.querySelectorAll('.dnd-column, .card-pool').forEach(zone => {
-    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
-    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
-    zone.addEventListener('drop', e => {
-      e.preventDefault(); zone.classList.remove('drag-over');
-      const id = e.dataTransfer.getData('text/plain');
-      const card = document.querySelector(`[data-id="${id}"]`);
-      if (card) zone.appendChild(card);
-      updateCounter1();
-    });
-    
-    // Мобильный клик
-    zone.addEventListener('click', (e) => {
-        if (e.target.classList.contains('card') || e.target.closest('.card')) return;
-        const selected = document.querySelector('.card.mobile-selected');
-        if (selected) {
-            zone.appendChild(selected);
-            selected.classList.remove('mobile-selected');
-            updateCounter1();
-        }
-    });
-  });
-  updateCounter1();
-}
-function updateCounter1() { document.getElementById('counter-1').textContent = `Размещено: ${document.querySelectorAll('.dnd-column .card').length}/12`; }
-function checkTask1() {
-  const cards = document.querySelectorAll('.dnd-column .card');
-  if (cards.length < 12) { 
-    showFeedback('fb-1', 'error', `Размещено только ${cards.length} из 12 карточек.`); 
-    taskScores['1'] = 0;
-    taskErrors['1'] = `
-      <div class="error-item">
-        <div class="q-title">Задание 1: Бизнес-модель</div>
-        <div class="user-ans">Ваш ответ: размещено ${cards.length} из 12 карточек</div>
-        <div class="correct-ans">Правильный ответ: все 12 карточек должны быть распределены</div>
-        <div class="explanation">💡 Вы не завершили распределение всех карточек по зонам (Ресурсы, Процессы, Результаты).</div>
-      </div>
-    `;
-    return; 
-  }
-  let correct = 0; let errors = [];
-  const zoneNames = { resources: 'Ресурсы', processes: 'Процессы', results: 'Результаты' };
-  cards.forEach(c => {
-    if (c.dataset.zone === c.parentElement.dataset.zone) { correct++; }
-    else { 
-      const userZone = zoneNames[c.parentElement.dataset.zone] || 'Пул';
-      const correctZone = zoneNames[c.dataset.zone]; 
-      errors.push(`
-        <div class="error-item">
-          <div class="q-title">Задание 1: Неверное расположение карточки «${c.textContent}»</div>
-          <div class="user-ans">Ваш ответ: размещено в «${userZone}»</div>
-          <div class="correct-ans">Правильный ответ: должно быть в «${correctZone}»</div>
-          <div class="explanation">💡 Бизнес-модель делится на ресурсы (входы), процессы (действия) и результаты (выходы). Карточка относится к категории «${correctZone}».</div>
-        </div>
-      `); 
-    }
-  });
-  taskScores['1'] = correct;
-  taskErrors['1'] = errors.join('');
-  showFeedback('fb-1', 'info', `Задание завершено. Правильно: ${correct}/12. Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 2 ===== */
-const tf2 = [
-  { text: 'Предприниматель — это тот, кто много рискует без расчёта.', answer: false, exp: 'Предприниматель рискует осознанно, оценивая риски.' },
-  { text: 'Бизнес-план помогает оценить риски и привлечь инвестиции.', answer: true, exp: 'Бизнес-план описывает цели, стратегию и финансовые прогнозы.' },
-  { text: 'Для открытия ИП обязательно нужно высшее экономическое образование.', answer: false, exp: 'Для регистрации ИП образование не требуется.' },
-  { text: 'Целевая аудитория — это конкретная группа потребителей.', answer: true, exp: 'ЦА — это сегмент рынка, на который ориентирован продукт.' },
-  { text: 'Стартап — это любая вновь созданная компания.', answer: false, exp: 'Стартап — это компания с инновационной идеей и потенциалом роста.' },
-  { text: 'Точка безубыточности — объём продаж, при котором доходы равны расходам.', answer: true, exp: 'В точке безубыточности прибыль равна нулю.' },
-  { text: 'Франшиза позволяет использовать готовую бизнес-модель за плату.', answer: true, exp: 'Франшиза — это право использовать бренд и технологии.' },
-  { text: 'Предпринимательская деятельность в РФ не требует регистрации.', answer: false, exp: 'В РФ требуется регистрация (ИП или ООО).' }
-];
-function initTask2() {
-  const list = document.getElementById('tf-list');
-  tf2.forEach((item, i) => {
-    const row = document.createElement('div');
-    row.className = 'tf-item'; row.dataset.answer = item.answer; row.dataset.idx = i;
-    row.innerHTML = `<div class="text">${i + 1}. ${item.text}</div><div class="tf-buttons"><button onclick="selectTF(this, true)">Верно</button><button onclick="selectTF(this, false)">Неверно</button></div>`;
-    list.appendChild(row);
-  });
-}
-function selectTF(btn, value) {
-  const row = btn.closest('.tf-item');
-  row.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected'); row.dataset.selected = value;
-  document.getElementById('counter-2').textContent = `Отвечено: ${document.querySelectorAll('.tf-item[data-selected]').length}/8`;
-}
-function checkTask2() {
-  let correct = 0; let errors = [];
-  document.querySelectorAll('.tf-item').forEach(row => {
-    const sel = row.dataset.selected; if (sel === undefined) return;
-    const isCorrect = (sel === 'true') === (row.dataset.answer === 'true');
-    if (isCorrect) correct++;
-    else { 
-      const q = tf2[parseInt(row.dataset.idx)]; 
-      const userAns = sel === 'true' ? 'Верно' : 'Неверно';
-      const correctAns = q.answer ? 'Верно' : 'Неверно';
-      errors.push(`
-        <div class="error-item">
-          <div class="q-title">Задание 2: Утверждение «${q.text}»</div>
-          <div class="user-ans">Ваш ответ: ${userAns}</div>
-          <div class="correct-ans">Правильный ответ: ${correctAns}</div>
-          <div class="explanation">💡 ${q.exp}</div>
-        </div>
-      `); 
-    }
-  });
-  taskScores['2'] = correct;
-  taskErrors['2'] = errors.join('');
-  showFeedback('fb-2', 'info', `Задание завершено. Правильно: ${correct}/8. Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 3 ===== */
-const order3 = [
-  { text: 'Генерация идеи и анализ рынка', order: 1 }, { text: 'Составление бизнес-плана', order: 2 },
-  { text: 'Регистрация бизнеса и привлечение ресурсов', order: 3 }, { text: 'Запуск продукта и первые продажи', order: 4 },
-  { text: 'Масштабирование и развитие', order: 5 }, { text: 'Оптимизация и выход на стабильную прибыль', order: 6 }
-];
-function initTask3() {
-  const list = document.getElementById('order-list');
-  shuffle(order3).forEach((item, i) => {
-    const row = document.createElement('div');
-    row.className = 'order-item'; row.draggable = true; row.dataset.order = item.order;
-    row.innerHTML = `<div class="order-num">${i + 1}</div><div>${item.text}</div>`;
-    row.addEventListener('dragstart', e => { row.classList.add('dragging'); e.dataTransfer.setData('text/plain', ''); });
-    row.addEventListener('dragend', () => { row.classList.remove('dragging'); updateOrderNums(); });
-    list.appendChild(row);
-  });
-  list.addEventListener('dragover', e => {
-    e.preventDefault();
-    const dragging = document.querySelector('.order-item.dragging');
-    if (!dragging) return;
-    const after = getDragAfterElement(list, e.clientY);
-    if (after == null) list.appendChild(dragging); else list.insertBefore(dragging, after);
-  });
-}
-function getDragAfterElement(container, y) {
-  return [...container.querySelectorAll('.order-item:not(.dragging)')].reduce((closest, child) => {
-    const box = child.getBoundingClientRect(); const offset = y - box.top - box.height / 2;
-    if (offset < 0 && offset > closest.offset) return { offset, element: child };
-    return closest;
-  }, { offset: -Infinity }).element;
-}
-function updateOrderNums() { document.querySelectorAll('#order-list .order-item').forEach((el, i) => { el.querySelector('.order-num').textContent = i + 1; }); }
-function checkTask3() {
-  let correct = 0; let errors = [];
-  document.querySelectorAll('#order-list .order-item').forEach((el, i) => {
-    if (parseInt(el.dataset.order) === i + 1) { correct++; }
-    else { 
-      const text = el.querySelector('div:last-child').textContent;
-      const correctPos = el.dataset.order;
-      errors.push(`
-        <div class="error-item">
-          <div class="q-title">Задание 3: Неверная позиция этапа «${text}»</div>
-          <div class="user-ans">Ваш ответ: позиция ${i+1}</div>
-          <div class="correct-ans">Правильный ответ: позиция ${correctPos}</div>
-          <div class="explanation">💡 Жизненный цикл запуска бизнеса имеет строгую последовательность: от генерации идеи до оптимизации и стабильной прибыли.</div>
-        </div>
-      `); 
-    }
-  });
-  taskScores['3'] = correct;
-  taskErrors['3'] = errors.join('');
-  showFeedback('fb-3', 'info', `Задание завершено. Правильно: ${correct}/6. Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 4 ===== */
-const finInstruments = [
-  { name: 'Банковский вклад', answers: [true, false, false, true, '1 000 ₽'] },
-  { name: 'Накопительный счёт', answers: [true, true, false, true, 'от 1 ₽'] },
-  { name: 'ПИФ', answers: [true, false, true, false, 'от 1 000 ₽'] },
-  { name: 'Наличные «под подушкой»', answers: [false, true, true, false, '—'] }
-];
-const finCorrect = [[true,false,false,true],[true,true,false,true],[true,false,true,false],[false,true,true,false]];
-function initTask4() {
-  const tbody = document.getElementById('fin-tbody');
-  finInstruments.forEach((inst, i) => {
-    const row = document.createElement('tr');
-    row.innerHTML = `<td>${inst.name}</td><td><input type="checkbox" data-row="${i}" data-col="0"></td><td><input type="checkbox" data-row="${i}" data-col="1"></td><td><input type="checkbox" data-row="${i}" data-col="2"></td><td><input type="checkbox" data-row="${i}" data-col="3"></td><td style="font-size:12px">${inst.answers[4]}</td>`;
-    tbody.appendChild(row);
-  });
-}
-function checkTask4() {
-  let correct = 0, total = 0; let errors = [];
-  const charNames = ['Защита от инфляции','Доступность средств','Наличие риска','Гос. страхование (АСВ)'];
-  finCorrect.forEach((row, i) => {
-    row.forEach((val, j) => {
-      total++; const cb = document.querySelector(`input[data-row="${i}"][data-col="${j}"]`);
-      if (cb.checked === val) correct++;
-      else { 
-        const charName = charNames[j];
-        errors.push(`
-          <div class="error-item">
-            <div class="q-title">Задание 4: Характеристика «${charName}» для «${finInstruments[i].name}»</div>
-            <div class="user-ans">Ваш ответ: ${cb.checked ? 'Отмечено' : 'Не отмечено'}</div>
-            <div class="correct-ans">Правильный ответ: ${val ? 'Должно быть отмечено' : 'Не должно быть отмечено'}</div>
-            <div class="explanation">💡 У инструмента «${finInstruments[i].name}» эта характеристика ${val ? 'присутствует' : 'отсутствует'}.</div>
-          </div>
-        `); 
-      }
-    });
-  });
-  taskScores['4'] = correct;
-  taskErrors['4'] = errors.join('');
-  showFeedback('fb-4', 'info', `Задание завершено. Правильно: ${correct}/${total}. Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 5 ===== */
-const caseOptions = [
-  { title: 'Вклад А', desc: '16% годовых, без частичного снятия. Максимальная ставка, но деньги заморожены.', correct: false },
-  { title: 'Вклад Б', desc: '12% годовых, с возможностью частичного снятия. Разумный баланс доходности и ликвидности.', correct: true },
-  { title: 'Вклад В', desc: '18% годовых, но банк без страховки АСВ. Высокая доходность, но высокий риск.', correct: false }
-];
-function initTask5() {
-  const wrap = document.getElementById('case-options');
-  caseOptions.forEach((opt, i) => {
-    const el = document.createElement('div'); el.className = 'case-option';
-    el.innerHTML = `<h4>${opt.title}</h4><p>${opt.desc}</p>`;
-    el.onclick = () => { wrap.querySelectorAll('.case-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); el.dataset.idx = i; };
-    wrap.appendChild(el);
-  });
-}
-function checkTask5() {
-  const sel = document.querySelector('.case-option.selected');
-  if (!sel) { 
-    showFeedback('fb-5', 'error', 'Выберите один из вариантов.');
-    taskScores['5'] = 0;
-    taskErrors['5'] = `
-      <div class="error-item">
-        <div class="q-title">Задание 5: Выбор вклада по условиям</div>
-        <div class="user-ans">Ваш ответ: вариант не выбран</div>
-        <div class="correct-ans">Правильный ответ: Вклад Б</div>
-        <div class="explanation">💡 Необходимо выбрать вариант. Правильный — Вклад Б (баланс доходности и ликвидности).</div>
-      </div>
-    `;
-    return; 
-  }
-  const idx = parseInt(sel.dataset.idx); const isCorrect = caseOptions[idx].correct;
-  taskScores['5'] = isCorrect ? 1 : 0;
-  if (!isCorrect) { 
-    taskErrors['5'] = `
-      <div class="error-item">
-        <div class="q-title">Задание 5: Выбор вклада по условиям</div>
-        <div class="user-ans">Ваш ответ: ${caseOptions[idx].title}</div>
-        <div class="correct-ans">Правильный ответ: Вклад Б</div>
-        <div class="explanation">💡 Цель — сохранить деньги и иметь доступ к ним. Вклад Б предлагает баланс доходности и ликвидности (возможность снятия), а также защищен АСВ.</div>
-      </div>
-    `; 
-  } else { taskErrors['5'] = ''; }
-  showFeedback('fb-5', 'info', `Задание завершено. ${isCorrect ? 'Верно!' : 'Есть ошибка.'} Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 6 ===== */
-const cBlocks = [
-  { text: 'Определение финансовых целей', order: 1, trash: false }, { text: 'Учёт доходов', order: 2, trash: false },
-  { text: 'Планирование расходов', order: 3, trash: false }, { text: 'Формирование резервного фонда', order: 4, trash: false },
-  { text: 'Накопления и инвестиции', order: 5, trash: false }, { text: 'Кредит на всё', order: -1, trash: true },
-  { text: 'Траты без учёта', order: -1, trash: true }, { text: 'Занять у друзей', order: -1, trash: true }
-];
-function initTask6() {
-  const pool = document.getElementById('c-pool');
-  shuffle(cBlocks).forEach((b, i) => {
-    const el = document.createElement('div'); el.className = 'c-block'; el.textContent = b.text; el.draggable = true;
-    el.dataset.order = b.order; el.dataset.trash = b.trash; el.dataset.id = 'c6-' + i;
-    el.addEventListener('dragstart', e => { el.classList.add('dragging'); e.dataTransfer.setData('text/plain', el.dataset.id); });
-    el.addEventListener('dragend', () => el.classList.remove('dragging'));
-    
-    // Мобильный клик
-    el.addEventListener('click', (e) => {
-        if (e.pointerType === 'mouse') return;
-        const isSelected = el.classList.contains('mobile-selected');
-        document.querySelectorAll('.c-block').forEach(c => c.classList.remove('mobile-selected'));
-        if (!isSelected) el.classList.add('mobile-selected');
-    });
-
-    pool.appendChild(el);
-  });
-  ['c-pool', 'c-target'].forEach(id => {
-    const zone = document.getElementById(id);
-    zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.background = '#eef2ff'; });
-    zone.addEventListener('dragleave', () => { zone.style.background = ''; });
-    zone.addEventListener('drop', e => {
-      e.preventDefault(); zone.style.background = '';
-      const dragId = e.dataTransfer.getData('text/plain'); const el = document.querySelector(`[data-id="${dragId}"]`);
-      if (el) zone.appendChild(el);
-    });
-    
-    // Мобильный клик
-    zone.addEventListener('click', (e) => {
-        if (e.target.classList.contains('c-block') || e.target.closest('.c-block')) return;
-        const selected = document.querySelector('.c-block.mobile-selected');
-        if (selected) {
-            zone.appendChild(selected);
-            selected.classList.remove('mobile-selected');
-        }
-    });
-  });
-}
-function checkTask6() {
-  const target = document.getElementById('c-target'); const blocks = target.querySelectorAll('.c-block');
-  const poolBlocks = document.getElementById('c-pool').querySelectorAll('.c-block');
-  let totalCorrect = 0; let errors = [];
-  
-  [...blocks].forEach((b, i) => {
-    if (parseInt(b.dataset.order) === i + 1 && b.dataset.trash !== 'true') { totalCorrect++; }
-    else { 
-      const correctOrderText = cBlocks.find(orig => orig.text === b.textContent).order;
-      const correctPos = correctOrderText > 0 ? `позиция ${correctOrderText}` : 'лишний блок (в пуле)';
-      errors.push(`
-        <div class="error-item">
-          <div class="q-title">Задание 6: Блок «${b.textContent}»</div>
-          <div class="user-ans">Ваш ответ: в целевой области на позиции ${i+1}</div>
-          <div class="correct-ans">Правильный ответ: ${correctPos}</div>
-          <div class="explanation">💡 Личный финансовый план строится от целей к инвестициям. Блоки, связанные с кредитами без расчета, являются ошибочными и не входят в план.</div>
-        </div>
-      `); 
-    }
-  });
-
-  poolBlocks.forEach(b => {
-    if (b.dataset.trash !== 'true') {
-      const correctOrderText = cBlocks.find(orig => orig.text === b.textContent).order;
-      errors.push(`
-        <div class="error-item">
-          <div class="q-title">Задание 6: Блок «${b.textContent}» остался в пуле</div>
-          <div class="user-ans">Ваш ответ: не размещен</div>
-          <div class="correct-ans">Правильный ответ: должен быть в целевой области на позиции ${correctOrderText}</div>
-          <div class="explanation">💡 Этот блок является частью правильной структуры личного финансового плана.</div>
-        </div>
-      `);
-    }
-  });
-
-  taskScores['6'] = totalCorrect; 
-  taskErrors['6'] = errors.join('');
-  showFeedback('fb-6', 'info', `Задание завершено. Правильных блоков: ${totalCorrect}/5. Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 7 ===== */
-function initTask7() { document.querySelectorAll('#budget-sim input').forEach(inp => inp.addEventListener('input', updateBudget)); }
-function updateBudget() {
-  let sum = 0; document.querySelectorAll('#budget-sim input').forEach(i => sum += parseInt(i.value) || 0);
-  document.getElementById('budget-spent').textContent = sum.toLocaleString('ru-RU') + ' ₽';
-  const left = 30000 - sum; const leftEl = document.getElementById('budget-left');
-  leftEl.textContent = left.toLocaleString('ru-RU') + ' ₽'; leftEl.style.color = left < 0 ? '#dc3545' : '#333';
-}
-function checkTask7() {
-  let sum = 0; const vals = {}; let hasZero = false;
-  document.querySelectorAll('#budget-sim input').forEach(i => {
-    const val = parseInt(i.value) || 0; vals[i.dataset.cat] = val; sum += val; if (val === 0) hasZero = true;
-  });
-  let issues = [];
-  if (sum !== 30000) issues.push(`Сумма распределения не равна 30 000 ₽ (ваша сумма: ${sum.toLocaleString('ru-RU')} ₽)`);
-  if (hasZero) issues.push(`Некоторые категории остались с нулевым значением.`);
-  
-  if (issues.length > 0) { 
-    taskScores['7'] = 0; 
-    taskErrors['7'] = `
-      <div class="error-item">
-        <div class="q-title">Задание 7: Распределение бюджета</div>
-        <div class="user-ans">Ваш ответ: распределено ${sum.toLocaleString('ru-RU')} ₽, есть нулевые категории (${hasZero ? 'да' : 'нет'})</div>
-        <div class="correct-ans">Правильный ответ: распределено ровно 30 000 ₽, все категории заполнены</div>
-        <div class="explanation">💡 ${issues.join(' ')} Согласно правилам бюджетирования, необходимо учесть все статьи расходов и распределить весь доход.</div>
-      </div>
-    `; 
-  } else { 
-    taskScores['7'] = 1; 
-    taskErrors['7'] = ''; 
-  }
-  showFeedback('fb-7', 'info', `Задание завершено. ${issues.length === 0 ? 'Успешно.' : 'Есть ошибки.'} Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 8 ===== */
-const matchData = [
-  { task: 'Учесть ежедневные траты', tool: 'Приложение-трекер (Moneon, CoinKeeper)' },
-  { task: 'Рассчитать график платежей по кредиту', tool: 'Электронные таблицы (Excel)' },
-  { task: 'Проверить надёжность банка', tool: 'Реестр лицензий ЦБ и реестр АСВ' },
-  { task: 'Спланировать накопление на цель', tool: 'Финансовый калькулятор сложного процента' }
-];
-let matchPairs = {}; let selectedTaskIdx = null;
-function initTask8() {
-  const tasksCol = document.getElementById('match-tasks'); const toolsCol = document.getElementById('match-tools');
-  tasksCol.querySelectorAll('.match-item').forEach(el => el.remove()); toolsCol.querySelectorAll('.match-item').forEach(el => el.remove());
-  matchData.forEach((m, i) => {
-    const t = document.createElement('div'); t.className = 'match-item'; t.textContent = m.task; t.dataset.idx = i; t.dataset.side = 'task';
-    t.addEventListener('click', () => handleTaskClick(i, t)); tasksCol.appendChild(t);
-  });
-  const tools = matchData.map((m, i) => ({ text: m.tool, idx: i })); shuffle(tools).forEach(m => {
-    const el = document.createElement('div'); el.className = 'match-item'; el.textContent = m.text; el.dataset.idx = m.idx; el.dataset.side = 'tool';
-    el.addEventListener('click', () => handleToolClick(m.idx, el)); toolsCol.appendChild(el);
-  });
-  updateMatchCounter();
-}
-function handleTaskClick(taskIdx, el) {
-  if (matchPairs[taskIdx] !== undefined) { const toolIdx = matchPairs[taskIdx]; delete matchPairs[taskIdx];
-    const taskEl = document.querySelector(`#match-tasks [data-idx="${taskIdx}"]`); const toolEl = document.querySelector(`#match-tools [data-idx="${toolIdx}"]`);
-    if (taskEl) taskEl.classList.remove('paired', 'selected'); if (toolEl) toolEl.classList.remove('paired'); updateMatchCounter(); return; }
-  document.querySelectorAll('#match-tasks .match-item').forEach(t => t.classList.remove('selected')); el.classList.add('selected'); selectedTaskIdx = taskIdx;
-}
-function handleToolClick(toolIdx, el) {
-  for (const tIdx in matchPairs) { if (matchPairs[tIdx] === toolIdx) { delete matchPairs[tIdx]; const oldTaskEl = document.querySelector(`#match-tasks [data-idx="${tIdx}"]`); if (oldTaskEl) oldTaskEl.classList.remove('paired', 'selected'); el.classList.remove('paired'); break; } }
-  if (selectedTaskIdx === null) return; matchPairs[selectedTaskIdx] = toolIdx;
-  const taskEl = document.querySelector(`#match-tasks [data-idx="${selectedTaskIdx}"]`); if (taskEl) { taskEl.classList.remove('selected'); taskEl.classList.add('paired'); }
-  el.classList.add('paired'); selectedTaskIdx = null; updateMatchCounter();
-}
-function updateMatchCounter() { const count = Object.keys(matchPairs).length; document.getElementById('counter-8').textContent = `Пар: ${count}/4`; document.getElementById('match-counter').textContent = `Создано пар: ${count} из 4`; }
-function resetTask8() { matchPairs = {}; selectedTaskIdx = null; document.querySelectorAll('#match-tasks .match-item, #match-tools .match-item').forEach(el => { el.classList.remove('paired', 'selected'); }); updateMatchCounter(); document.getElementById('fb-8').className = 'feedback'; }
-function checkTask8() {
-  const pairsCount = Object.keys(matchPairs).length;
-  if (pairsCount < 4) { 
-    showFeedback('fb-8', 'error', `Создано только ${pairsCount} из 4 пар. Соедините все задачи с инструментами.`); 
-    taskScores['8'] = 0;
-    taskErrors['8'] = `
-      <div class="error-item">
-        <div class="q-title">Задание 8: Соотнеси задачу и инструмент</div>
-        <div class="user-ans">Ваш ответ: создано ${pairsCount} из 4 пар</div>
-        <div class="correct-ans">Правильный ответ: все 4 пары должны быть созданы</div>
-        <div class="explanation">💡 Вы не завершили сопоставление. Соедините все задачи с инструментами.</div>
-      </div>
-    `;
-    return; 
-  }
-  let correct = 0; let errors = [];
-  Object.keys(matchPairs).forEach(taskIdx => {
-    const toolIdx = matchPairs[taskIdx]; const isCorrect = parseInt(taskIdx) === toolIdx;
-    if (isCorrect) correct++;
-    else { 
-      const correctTool = matchData[parseInt(taskIdx)].tool; 
-      const userTool = matchData[toolIdx].tool; 
-      errors.push(`
-        <div class="error-item">
-          <div class="q-title">Задание 8: Соответствие для задачи «${matchData[parseInt(taskIdx)].task}»</div>
-          <div class="user-ans">Ваш ответ: ${userTool}</div>
-          <div class="correct-ans">Правильный ответ: ${correctTool}</div>
-          <div class="explanation">💡 Для решения этой задачи подходит именно инструмент «${correctTool}», так как он позволяет реализовать необходимый функционал.</div>
-        </div>
-      `); 
-    }
-  });
-  taskScores['8'] = correct;
-  taskErrors['8'] = errors.join('');
-  showFeedback('fb-8', 'info', `Задание завершено. Правильно: ${correct}/${matchData.length}. Подробности в конце теста.`);
-}
-
-/* ===== ЗАДАНИЕ 9 ===== */
-const finalTest = [
-  { q: 'Какая доля дохода по правилу 50/30/20 отводится на обязательные расходы?', opts: ['50%', '30%', '20%', '10%'], correct: 0, exp: 'Согласно правилу 50/30/20, на обязательные расходы (потребности) уходит 50% дохода.' },
-  { q: 'Что относится к категории «Желаемые траты» по правилу 50/30/20?', opts: ['Аренда жилья', 'Развлечения и хобби', 'Продукты питания', 'Транспорт'], correct: 1, exp: 'К желаемым тратам (30%) относятся развлечения, рестораны, путешествия, хобби.' },
-  { q: 'Какой процент дохода рекомендуется откладывать на сбережения и инвестиции?', opts: ['10%', '20%', '30%', '50%'], correct: 1, exp: 'На сбережения и инвестиции по правилу 50/30/20 отводится 20% дохода.' },
-  { q: 'Кто предложил правило 50/30/20?', opts: ['Уоррен Баффет', 'Элизабет Уоррен', 'Роберт Кийосаки', 'Дэйв Рэмси'], correct: 1, exp: 'Правило 50/30/20 было предложено американским сенатором Элизабет Уоррен.' },
-  { q: 'Что из перечисленного НЕ относится к обязательным расходам?', opts: ['Коммунальные платежи', 'Страхование', 'Поход в кино', 'Транспорт'], correct: 2, exp: 'Поход в кино — это развлечение, а не обязательная потребность.' },
-  { q: 'Какой размер резервного фонда считается базово достаточным?', opts: ['3–6 месячных расходов', '1 неделя расходов', '10% дохода', 'Не нужен'], correct: 0, exp: 'Рекомендуемый резерв — 3–6 месячных расходов для финансовой безопасности.' },
-  { q: 'Что защищает вклад от инфляции?', opts: ['Ставка выше уровня инфляции', 'Сам факт вклада', 'Страховка АСВ', 'Срок вклада'], correct: 0, exp: 'Только процентная ставка выше инфляции сохраняет покупательную способность денег.' },
-  { q: 'Какие признаки указывают на надёжность банковского вклада? (несколько)', opts: ['Участие в системе АСВ', 'Наличие лицензии ЦБ', 'Обещание двойной доходности', 'Высокая ставка при отсутствии страховки'], correct: [0, 1], multi: true, exp: 'Надёжный вклад: участие в АСВ и лицензия ЦБ. Обещания сверхдоходности — признак риска.' },
-  { q: 'Для чего используется приложение-трекер расходов?', opts: ['Для учёта ежедневных трат', 'Для расчёта графика платежей по кредиту', 'Для проверки надёжности банка', 'Для планирования накоплений'], correct: 0, exp: 'Приложение-трекер помогает учитывать ежедневные расходы.' },
-  { q: 'Доход 25 000 ₽, расходы 15 000 ₽. Резерв за 3 месяца при 10% от дохода?', opts: ['7 500 ₽', '10 000 ₽', '2 500 ₽', '5 000 ₽'], correct: 0, exp: '10% от 25 000 = 2 500 ₽ в месяц. За 3 месяца: 2 500 × 3 = 7 500 ₽.' },
-  { q: 'Доход 30 000 ₽, откладывается 15%. Накопление за полгода?', opts: ['27 000 ₽', '45 000 ₽', '18 000 ₽', '9 000 ₽'], correct: 0, exp: '15% от 30 000 = 4 500 ₽ в месяц. За 6 месяцев: 4 500 × 6 = 27 000 ₽.' },
-  { q: 'Что такое дефицит бюджета?', opts: ['Расходы превышают доходы', 'Доходы превышают расходы', 'Доходы равны расходам', 'Бюджет без накоплений'], correct: 0, exp: 'Дефицит — ситуация, когда расходы больше доходов.' }
-];
-
-function initTask9() {
-  const wrap = document.getElementById('final-test'); wrap.innerHTML = '';
-  const shuffled = shuffle([...finalTest]);
-  shuffled.forEach((q, i) => {
-    const div = document.createElement('div'); div.className = 'test-question';
-    div.dataset.correct = JSON.stringify(q.correct); div.dataset.multi = q.multi ? '1' : '0'; div.dataset.qidx = finalTest.indexOf(q);
-    let optsHtml = ''; const inputName = `q9-${i}-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
-    if (q.multi) { q.opts.forEach((o, j) => { optsHtml += `<label><input type="checkbox" name="${inputName}" value="${j}"> ${o}</label>`; }); }
-    else { q.opts.forEach((o, j) => { optsHtml += `<label><input type="radio" name="${inputName}" value="${j}"> ${o}</label>`; }); }
-    div.innerHTML = `<h4>${i + 1}. ${q.q}</h4><div class="test-options">${optsHtml}</div>`;
-    wrap.appendChild(div);
-  });
-}
-
-function calculateFinalScore() {
-  let correct = 0; task9WrongDetails = [];
-  document.querySelectorAll('.test-question').forEach((q, index) => {
-    const isMulti = q.dataset.multi === '1'; const correctAns = JSON.parse(q.dataset.correct); const originalQ = finalTest[parseInt(q.dataset.qidx)];
-    let isCorrect = false; let userAnsText = ''; let correctAnsText = '';
-    if (isMulti) {
-      const userAns = [...q.querySelectorAll('input:checked')].map(i => parseInt(i.value)).sort(); const c = [...correctAns].sort();
-      isCorrect = userAns.length === c.length && userAns.every((v, i) => v === c[i]);
-      userAnsText = userAns.length > 0 ? userAns.map(i => originalQ.opts[i]).join(', ') : 'Нет ответа';
-      correctAnsText = correctAns.map(i => originalQ.opts[i]).join(', ');
-    } else {
-      const sel = q.querySelector('input:checked'); const userVal = sel ? parseInt(sel.value) : -1;
-      isCorrect = userVal === correctAns;
-      userAnsText = userVal !== -1 ? originalQ.opts[userVal] : 'Нет ответа';
-      correctAnsText = originalQ.opts[correctAns];
-    }
-    if (isCorrect) { correct++; }
-    else {
-      task9WrongDetails.push(`
-        <div class="error-item">
-          <div class="q-title">Вопрос ${index + 1}: ${originalQ.q}</div>
-          <div class="user-ans">Ваш ответ: ${userAnsText}</div>
-          <div class="correct-ans">Правильный ответ: ${correctAnsText}</div>
-          <div class="explanation">💡 ${originalQ.exp}</div>
-        </div>
-      `);
-    }
-  });
-  return correct;
-}
-
-function calculateResults() {
-  taskScores['9'] = calculateFinalScore();
-  const totalPossible = 65; const totalScore = Object.values(taskScores).reduce((a, b) => a + b, 0);
-  const pct = Math.round((totalScore / totalPossible) * 100);
-  let grade;
-  if (pct >= 91) grade = '5 (отлично)'; else if (pct >= 76) grade = '4 (хорошо)'; else if (pct >= 61) grade = '3 (удовлетворительно)'; else grade = '2 (неудовлетворительно)';
-  const elapsed = Math.floor((Date.now() - startTime) / 1000); const m = String(Math.floor(elapsed / 60)).padStart(2, '0'); const s = String(elapsed % 60).padStart(2, '0');
-  return { grade, totalScore, totalPossible, pct, time: `${m} мин ${s} сек`, details: { 'Задание 1 (Бизнес-модель)': `${taskScores['1']} из 12`, 'Задание 2 (Мифы)': `${taskScores['2']} из 8`, 'Задание 3 (Жизненный цикл)': `${taskScores['3']} из 6`, 'Задание 4 (Фин. инструменты)': `${taskScores['4']} из 16`, 'Задание 5 (Выбор вклада)': `${taskScores['5']} из 1`, 'Задание 6 (Личный финплан)': `${taskScores['6']} из 5`, 'Задание 7 (Бюджет)': `${taskScores['7']} из 1`, 'Задание 8 (Matching)': `${taskScores['8']} из 4`, 'Задание 9 (Итоговый тест)': `${taskScores['9']} из 12` } };
-}
-
-function buildResultsText(results) {
-  let text = `═══════════════════════════════════════\n РЕЗУЛЬТАТЫ ТЕСТИРОВАНИЯ\n═══════════════════════════════════════\n`;
-  text += `Дата: ${new Date().toLocaleString('ru-RU')}\nСтудент: ${studentData.fio}\nГруппа: ${studentData.group}\nEmail студента: ${studentData.email}\n`;
-  text += `───────────────────────────────────────\nОЦЕНКА: ${results.grade}\nПРАВИЛЬНЫХ ОТВЕТОВ: ${results.totalScore} из ${results.totalPossible} (${results.pct}%)\nВРЕМЯ ПРОХОЖДЕНИЯ: ${results.time}\n───────────────────────────────────────\nДЕТАЛИЗАЦИЯ ПО ЗАДАНИЯМ:\n`;
-  for (const [name, score] of Object.entries(results.details)) { text += `  • ${name}: ${score}\n`; }
-  text += `═══════════════════════════════════════\n`;
-  return text;
-}
-
-/* ===== ФУНКЦИЯ СКАЧИВАНИЯ ОШИБОК ===== */
-function downloadErrors() {
-  const errorsBlock = document.getElementById('res-errors');
-  if (!errorsBlock || errorsBlock.children.length === 0) { alert('Ошибок нет — отлично!'); return; }
-  let text = `═══════════════════════════════════════\n ОТЧЁТ ОБ ОШИБКАХ\n═══════════════════════════════════════\n`;
-  text += `Студент: ${studentData.fio}\nГруппа: ${studentData.group}\nДата: ${new Date().toLocaleString('ru-RU')}\n`;
-  text += `───────────────────────────────────────\n\n`;
-  const items = errorsBlock.querySelectorAll('.error-item');
-  items.forEach((item, index) => {
-    const qTitle = item.querySelector('.q-title')?.innerText || '';
-    const userAns = item.querySelector('.user-ans')?.innerText || '';
-    const correctAns = item.querySelector('.correct-ans')?.innerText || '';
-    const explanation = item.querySelector('.explanation')?.innerText || '';
-    text += `${index + 1}. ${qTitle}\n   ${userAns}\n   ${correctAns}\n   ${explanation}\n\n`;
-  });
-  text += `═══════════════════════════════════════\n`;
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `Ошибки_${studentData.fio.replace(/\s+/g, '_')}_${studentData.group}.txt`;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-}
-
-/* ===== ОТПРАВКА ПОЧТЫ ===== */
-async function sendResultsByEmail(results) {
-  const statusEl = document.getElementById('send-status'); const btn = document.getElementById('btn-send-again');
-  statusEl.innerHTML = '<div class="status-msg info"><span class="loader"></span>Отправка результатов на почту...</div>'; btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Отправка...';
-  const detailsHtml = Object.entries(results.details).map(([k, v]) => `<b>${k}:</b> ${v}`).join('<br>');
-  try {
-    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(studentData.teacherEmail)}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Referer': window.location.href, 'Origin': window.location.origin },
-      body: JSON.stringify({ _subject: `Результаты: ${studentData.fio} (${studentData.group})`, _template: 'table', 'ФИО': studentData.fio, 'Группа': studentData.group, 'Почта': studentData.email, 'Оценка': results.grade, 'Процент_правильных_ответов': `${results.pct}% (${results.totalScore} из ${results.totalPossible})`, 'Время_прохождения': results.time, 'Детали_по_заданиям': detailsHtml })
-    });
-    const data = await response.json();
-    if (data.success === true || data.success === 'true') { statusEl.innerHTML = `<div class="status-msg success">✅ <b>Результаты успешно отправлены!</b><br><small>Проверьте папку «Спам», если письмо не приходит.</small></div>`; btn.innerHTML = '📧 Отправить ещё раз'; btn.disabled = false; return true; }
-    else { throw new Error(data.message || 'Неизвестная ошибка'); }
-  } catch (err) {
-    console.error('Ошибка отправки:', err);
-    const body = buildResultsText(results);
-    const mailtoLink = `mailto:${studentData.teacherEmail}?subject=Результаты: ${studentData.fio} (${studentData.group})&body=${encodeURIComponent(body)}`;
-    statusEl.innerHTML = `<div class="status-msg error">⚠️ <b>Не удалось отправить автоматически:</b> ${err.message}<br><a href="${mailtoLink}" target="_blank" style="color: #721c24; font-weight: bold;">📧 Нажмите здесь, чтобы отправить вручную</a><br><small>Или скачайте файл и отправьте преподавателю.</small></div>`;
-    btn.innerHTML = '📧 Отправить ещё раз'; btn.disabled = false; return false;
-  }
-}
-
-async function finishTest(autoFinish = false) {
-  if (!autoFinish && !confirm('Завершить тест и отправить результаты преподавателю?')) return;
-  if (timerInterval) clearInterval(timerInterval);
-  const btn = document.getElementById('btn-finish'); btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Обработка результатов...';
-  
-  // Сохранение попытки
-  const attemptKey = 'test_attempted_' + studentData.email.toLowerCase();
-  localStorage.setItem(attemptKey, 'true');
-
-  const results = calculateResults(); finalResults = results;
-  document.getElementById('res-grade').textContent = results.grade; document.getElementById('res-fio').textContent = studentData.fio;
-  document.getElementById('res-group').textContent = studentData.group; document.getElementById('res-email').textContent = studentData.email;
-  document.getElementById('res-score').textContent = `${results.totalScore}/${results.totalPossible} (${results.pct}%)`; document.getElementById('res-time').textContent = results.time;
-  const detailsEl = document.getElementById('res-details'); let detailsHtml = '<b>Детализация по заданиям:</b>';
-  for (const [name, score] of Object.entries(results.details)) { detailsHtml += `<div><span>${name}</span><b>${score}</b></div>`; }
-  detailsEl.innerHTML = detailsHtml;
-
-  let allErrorsHtml = '';
-  for (let i = 1; i <= 8; i++) { 
-    if (taskErrors[i]) { 
-      allErrorsHtml += taskErrors[i]; 
-    } else if (taskScores[i] === 0) {
-      const taskNames = {1:'Бизнес-модель', 2:'Мифы', 3:'Жизненный цикл', 4:'Фин. инструменты', 5:'Выбор вклада', 6:'Личный финплан', 7:'Бюджет', 8:'Matching'};
-      allErrorsHtml += `
-        <div class="error-item">
-          <div class="q-title">Задание ${i}: ${taskNames[i]}</div>
-          <div class="user-ans">Ваш ответ: Задание не выполнено</div>
-          <div class="correct-ans">Правильный ответ: Необходимо было выполнить задание</div>
-          <div class="explanation">💡 Вы не завершили это задание, поэтому оно оценено в 0 баллов.</div>
-        </div>
-      `;
-    }
-  }
-  if (task9WrongDetails.length > 0) { allErrorsHtml += task9WrongDetails.join(''); }
-  const resErrorsEl = document.getElementById('res-errors');
-  if (allErrorsHtml) { resErrorsEl.innerHTML = allErrorsHtml; resErrorsEl.style.display = 'block'; }
-  else { resErrorsEl.innerHTML = '<p style="text-align:center; color:#28a745; font-weight:bold; font-size:18px;">🎉 Ошибок нет! Отличная работа!</p>'; resErrorsEl.style.display = 'block'; }
-
-  document.getElementById('test-screen').style.display = 'none'; document.getElementById('result-screen').style.display = 'block';
-  await sendResultsByEmail(results); btn.innerHTML = '✅ Тест завершён';
-}
-
-async function resendResults() { if (finalResults) await sendResultsByEmail(finalResults); else alert('Нет результатов для отправки.'); }
-
-/* ===== ИНИЦИАЛИЗАЦИЯ ===== */
-window.addEventListener('DOMContentLoaded', () => { initTask1(); initTask2(); initTask3(); initTask4(); initTask5(); initTask6(); initTask7(); initTask8(); initTask9(); });
-</script>
-</body>
-</html>
