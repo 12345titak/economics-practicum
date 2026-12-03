@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практикум по основам предпринимательства — для студентов экономического профиля</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fa;
+    margin: 0;
+    padding: 0;
+    color: #2c3e50;
+    line-height: 1.5;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ================= HERO (титульный лист) ================= */
+  .hero {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: #fff;
+    padding: 48px 20px 40px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(30, 64, 175, 0.25);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    margin: 0 0 14px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .hero-sub {
+    font-size: 17px;
+    opacity: 0.95;
+    margin: 0 0 20px;
+    line-height: 1.45;
+  }
+  .hero-topic {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .hero-topic b { color: #fef08a; }
+  .hero-meta {
+    margin-top: 24px;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  /* ================= TOC ================= */
+  .toc {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .toc h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: #1e40af;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .toc a {
+    color: #1e40af;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .toc a:hover { text-decoration: underline; }
+  .toc .task-status {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .toc .task-status.done { background: #dcfce7; color: #166534; }
+  .toc .task-status.pending { background: #fef3c7; color: #92400e; }
+
+  /* ================= ОБЩИЕ БЛОКИ ================= */
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    scroll-margin-top: 20px;
+  }
+  .section h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #1e293b;
+  }
+  .section .section-sub {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .section .task-desc {
+    background: #eaf2ff;
+    border-left: 4px solid #3b82f6;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .section.locked {
+    opacity: 0.55;
+    pointer-events: none;
+    position: relative;
+  }
+  .section.locked::after {
+    content: "🔒 Сначала укажите email в блоке «Регистрация»";
+    position: absolute;
+    inset: 0;
+    background: rgba(244, 246, 250, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #475569;
+    border-radius: 12px;
+  }
+
+  /* ================= РЕГИСТРАЦИЯ ================= */
+  .registration-box {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 2px solid #7dd3fc;
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .registration-box h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #0369a1;
+  }
+  .registration-box .section-sub {
+    color: #0c4a6e;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .reg-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reg-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+  .reg-form input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  }
+  .reg-form input:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+  .reg-form button {
+    padding: 11px 24px;
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .reg-form button:hover { background: #15803d; }
+  .reg-form button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+  .reg-error {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .reg-error.show { display: block; }
+
+  .reg-success {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .reg-success.show { display: block; }
+  .reg-success .email-badge {
+    display: inline-block;
+    background: #166534;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    margin: 0 4px;
+  }
+  .reg-note {
+    font-size: 12px;
+    color: #0369a1;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* ================= КНОПКИ ================= */
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary { background: #16a34a; color: #fff; }
+  .btn-primary:hover { background: #15803d; }
+  .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn-secondary { background: #e2e8f0; color: #334155; }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-secondary:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+  .controls { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ================= ЗАДАНИЕ 1.1 — карточки ================= */
+  .stats-line {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .pool {
+    background: #fff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    min-height: 90px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .pool.dragover { background: #eff6ff; border-color: #3b82f6; }
+  .pool-title {
+    width: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+  .zones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 760px) { .zones { grid-template-columns: 1fr; } }
+  .zone {
+    background: #fff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 200px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .zone.dragover { background: #eff6ff; border-color: #3b82f6; }
+  .zone-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .zone-list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 60px; }
+  .card {
+    background: #3b82f6;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+  .card.selected { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  .card.locked { pointer-events: none; cursor: default; opacity: 0.9; }
+
+  /* ================= ЗАДАНИЕ 1.2 — флеш-карточки ================= */
+  .flash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .flash-card { perspective: 1200px; height: 260px; }
+  .flash-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(.4,0,.2,1);
+    transform-style: preserve-3d;
+  }
+  .flash-card.flipped .flash-card-inner { transform: rotateY(180deg); }
+  .flash-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .flash-front { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
+  .flash-front .card-num { font-size: 12px; opacity: 0.85; margin-bottom: 8px; }
+  .flash-front .statement {
+    font-size: 15px;
+    line-height: 1.45;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+  }
+  .flash-front .answer-btns { display: flex; gap: 10px; margin-top: 10px; }
+  .answer-btn {
+    flex: 1;
+    padding: 10px 0;
+    border: 2px solid rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .answer-btn:hover { background: rgba(255,255,255,0.28); }
+  .answer-btn:disabled { opacity: 0.5; cursor: default; }
+  .flash-back {
+    background: #fff;
+    color: #1f2937;
+    transform: rotateY(180deg);
+    border: 2px solid #e2e8f0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .back-label {
+    font-size: 12px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .back-value { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
+  .back-value.picked-true { color: #16a34a; }
+  .back-value.picked-false { color: #dc2626; }
+  .btn-change {
+    padding: 8px 16px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-change:hover { background: #e2e8f0; }
+  .btn-change:disabled { opacity: 0.5; cursor: default; }
+
+  /* ================= ЗАДАНИЕ 1.3 — сортировка ================= */
+  .sort-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sort-item {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: grab;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .sort-item:hover { border-color: #93c5fd; box-shadow: 0 3px 8px rgba(59,130,246,0.15); }
+  .sort-item.dragging { opacity: 0.5; cursor: grabbing; }
+  .sort-item .num {
+    width: 32px;
+    height: 32px;
+    background: #3b82f6;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .sort-item .text { flex: 1; font-size: 15px; }
+  .sort-item .arrows { display: flex; flex-direction: column; gap: 2px; }
+  .arrow-btn {
+    width: 28px;
+    height: 22px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 1;
+    padding: 0;
+    color: #475569;
+    font-family: inherit;
+  }
+  .arrow-btn:hover { background: #e2e8f0; }
+  .arrow-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* ================= РЕЗУЛЬТАТ ================= */
+  .result {
+    margin-top: 20px;
+    padding: 20px 22px;
+    border-radius: 12px;
+    display: none;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .result.show { display: block; }
+  .result-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+  }
+  .result-percent {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1;
+    color: #1e40af;
+  }
+  .result-percent.excellent { color: #16a34a; }
+  .result-percent.good      { color: #1e40af; }
+  .result-percent.ok        { color: #b45309; }
+  .result-percent.bad       { color: #dc2626; }
+  .result-count { font-size: 15px; font-weight: 600; color: #475569; }
+  .result-email {
+    font-size: 13px;
+    color: #64748b;
+    margin-left: auto;
+    padding: 6px 10px;
+    background: #f1f5f9;
+    border-radius: 6px;
+  }
+  .result-verdict { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+  .result-mistakes h4 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+  }
+  .result-mistakes ul { margin: 0; padding: 0; list-style: none; }
+  .result-mistakes li {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .result-mistakes li .wrong { color: #b91c1c; font-weight: 700; }
+  .result-mistakes li .right { color: #166534; font-weight: 700; }
+  .result-mistakes li .explain {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #475569;
+    font-style: italic;
+  }
+  .result-mistakes .no-mistakes {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 12px 14px;
+    border-radius: 6px;
+    color: #166534;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .send-status {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.45;
+  }
+  .send-status.sending { background: #fef3c7; color: #92400e; }
+  .send-status.sent { background: #f0fdf4; color: #166534; }
+  .send-status.failed { background: #fef2f2; color: #991b1b; }
+  .send-status .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ================= FOOTER ================= */
+  footer {
+    text-align: center;
+    padding: 24px 20px 40px;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+
+  /* ================= TOAST ================= */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: #1f2937;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    max-width: 90%;
+    z-index: 100;
+    transition: transform 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .hero-sub { font-size: 15px; }
+    .section { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- ТИТУЛЬНЫЙ ЛИСТ -->
+<!-- ============================================================ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Экономический профиль · Интерактивный практикум</div>
+    <h1>Применение образовательных информационных технологий</h1>
+    <p class="hero-sub">
+      Интерактивный практикум для студентов экономического профиля
+      по теме предпринимательства и бизнес-планирования
+    </p>
+    <div class="hero-topic">
+      Тема практикума: <b>«Основы предпринимательства и бизнес-планирование»</b>
+    </div>
+    <p class="hero-meta">
+      Три интерактивных задания · Автоматическая проверка · Результаты отправляются преподавателю
+    </p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ============================================================ -->
+  <!-- СОДЕРЖАНИЕ -->
+  <!-- ============================================================ -->
+  <nav class="toc">
+    <h2>📋 Содержание практикума</h2>
+    <ol>
+      <li><a href="#registration">Регистрация (email)</a></li>
+      <li>
+        <a href="#task-1-1">Задание 1.1. Собери бизнес-модель</a>
+        <span class="task-status pending" id="status-1-1">не выполнено</span>
+      </li>
+      <li>
+        <a href="#task-1-2">Задание 1.2. Мифы о предпринимательстве</a>
+        <span class="task-status pending" id="status-1-2">не выполнено</span>
+      </li>
+      <li>
+        <a href="#task-1-3">Задание 1.3. Жизненный цикл запуска бизнеса</a>
+        <span class="task-status pending" id="status-1-3">не выполнено</span>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- РЕГИСТРАЦИЯ -->
+  <!-- ============================================================ -->
+  <section class="section" id="registration">
+    <div class="registration-box">
+      <h2>📧 Регистрация</h2>
+      <p class="section-sub">
+        Укажите ваш email — он потребуется <b>один раз</b> и будет использован для всех трёх заданий.
+        Результаты автоматически отправляются преподавателю.
+      </p>
+      <div class="reg-form">
+        <input type="email" id="email-input" placeholder="student@example.com" autocomplete="email">
+        <button id="btn-start" type="button">Начать</button>
+      </div>
+      <div class="reg-error" id="reg-error"></div>
+      <div class="reg-success" id="reg-success"></div>
+      <p class="reg-note">
+        ⓘ Один email — одна попытка. Повторное прохождение с тем же адресом невозможно.
+        Email используется только для фиксации вашего результата.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ЗАДАНИЕ 1.1 -->
+  <!-- ============================================================ -->
+  <section class="section locked" id="task-1-1">
+    <h2>Задание 1.1. Собери бизнес-модель</h2>
+    <div class="section-sub">Перетаскивание карточек по категориям</div>
+    <div class="task-desc">
+      Разместите 12 карточек по трём зонам: <b>«Ресурсы»</b>, <b>«Процессы»</b>, <b>«Результаты»</b>.
+      Перетаскивайте карточки или используйте тап (на мобильном). Можно свободно перекладывать
+      и возвращать в пул. Нажмите <b>«Завершить задание»</b>, когда всё размещено.
+    </div>
+
+    <div class="stats-line">
+      <span>Размещено: <span id="stat-placed">0</span>/12</span>
+    </div>
+
+    <div class="pool" id="pool-11">
+      <div class="pool-title">Карточки (перетащите в нужную зону)</div>
+    </div>
+
+    <div class="zones">
+      <div class="zone" data-category="resource">
+        <div class="zone-title">Ресурсы</div>
+        <div class="zone-list" id="zone-resource"></div>
+      </div>
+      <div class="zone" data-category="process">
+        <div class="zone-title">Процессы</div>
+        <div class="zone-list" id="zone-process"></div>
+      </div>
+      <div class="zone" data-category="result">
+        <div class="zone-title">Результаты</div>
+        <div class="zone-list" id="zone-result"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-finish-11">Завершить задание</button>
+      <button class="btn btn-secondary" id="btn-reset-11">Сбросить</button>
+    </div>
+
+    <div class="result" id="result-11"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ЗАДАНИЕ 1.2 -->
+  <!-- ============================================================ -->
+  <section class="section locked" id="task-1-2">
+    <h2>Задание 1.2. Мифы о предпринимательстве</h2>
+    <div class="section-sub">Флеш-карточки: верно или неверно</div>
+    <div class="task-desc">
+      Прочитайте утверждение и нажмите <b>«Верно»</b> или <b>«Неверно»</b>.
+      Карточка перевернётся и покажет ваш ответ — правильный вариант и разбор появятся
+      <b>после нажатия «Завершить задание»</b>. Передумать можно в любой момент.
+    </div>
+
+    <div class="stats-line">
+      <span>Отвечено: <span id="stat-answered">0</span>/8</span>
+    </div>
+
+    <div class="flash-grid" id="flash-grid-12"></div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-finish-12">Завершить задание</button>
+      <button class="btn btn-secondary" id="btn-reset-12">Сбросить</button>
+    </div>
+
+    <div class="result" id="result-12"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ЗАДАНИЕ 1.3 -->
+  <!-- ============================================================ -->
+  <section class="section locked" id="task-1-3">
+    <h2>Задание 1.3. Жизненный цикл запуска бизнеса</h2>
+    <div class="section-sub">Сортировка этапов</div>
+    <div class="task-desc">
+      Расположите этапы запуска бизнеса в правильном порядке. Перетаскивайте карточки
+      или используйте стрелки ↑↓. Нажмите <b>«Завершить задание»</b>, когда будете уверены.
+    </div>
+
+    <div class="stats-line">
+      <span>Проверено: <span id="stat-sort-checked">—</span></span>
+    </div>
+
+    <ul class="sort-list" id="sort-list-13"></ul>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-finish-13">Завершить задание</button>
+      <button class="btn btn-secondary" id="btn-reset-13">Сбросить</button>
+    </div>
+
+    <div class="result" id="result-13"></div>
+  </section>
+
+</div>
+
+<footer>
+  Интерактивный практикум · Экономический профиль · Тема «Основы предпринимательства и бизнес-планирование»
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  =================================================================
+  НАСТРОЙКА ОТПРАВКИ EMAIL (FormSubmit.co)
+  =================================================================
+  Результаты отправляются на адрес TEACHER_EMAIL через сервис
+  formsubmit.co — бесплатный, без регистрации.
+
+  ВАЖНО:
+  1) При первой отправке FormSubmit пришлёт на TEACHER_EMAIL
+     письмо активации. Преподавателю нужно один раз нажать в нём
+     кнопку "Activate" (проверьте папку «Спам»). Если активация
+     не пройдена — письма не доставляются.
+  2) Страница должна быть открыта через http:// или https://
+     (не как локальный файл file://), иначе отправка не работает.
+  =================================================================
+*/
+(function() {
+  'use strict';
+
+  // ============ КОНФИГУРАЦИЯ ============
+  const TEACHER_EMAIL = '53843ds@gmail.com';
+  const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + TEACHER_EMAIL;
+  const STORAGE_KEY = 'biz_praktikum_sessions';
+
+  // ============ ГЛОБАЛЬНОЕ СОСТОЯНИЕ ============
+  const state = {
+    studentEmail: null,
+    unlocked: false,
+    tasks: {
+      '1.1': { completed: false, correct: 0, total: 0, pct: 0, mistakes: [] },
+      '1.2': { completed: false, correct: 0, total: 0, pct: 0, mistakes: [] },
+      '1.3': { completed: false, correct: 0, total: 0, pct: 0, mistakes: [] }
+    }
+  };
+
+  // ============ DOM-ХЕЛПЕРЫ ============
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => document.querySelectorAll(sel);
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  function normalizeEmail(e) { return String(e || '').trim().toLowerCase(); }
+  function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+  // ============ TOAST ============
+  let toastTimer = null;
+  function showToast(msg, ms) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), ms || 3000);
+  }
+
+  // ============ LOCALSTORAGE ============
+  function loadSessions() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveSessions(sessions) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions)); } catch (e) {}
+  }
+  function getSession(email) {
+    return loadSessions()[email] || null;
+  }
+  function upsertTask(email, taskKey, data) {
+    const sessions = loadSessions();
+    if (!sessions[email]) {
+      sessions[email] = { email, startedAt: new Date().toISOString(), tasks: {} };
+    }
+    sessions[email].tasks[taskKey] = data;
+    saveSessions(sessions);
+  }
+
+  // ============ ОТПРАВКА EMAIL ============
+  async function sendToTeacher(subject, fields) {
+    // Проверяем протокол — FormSubmit не работает при открытии файла напрямую
+    if (window.location.protocol === 'file:') {
+      return {
+        ok: false,
+        error: 'Страница открыта как локальный файл (file://). FormSubmit не работает в таком режиме. Разместите файл на хостинге (GitHub Pages, Netlify) или откройте через http://localhost.'
+      };
+    }
+
+    // Используем FormData — это самый надёжный формат для FormSubmit.
+    // JSON-запросы FormSubmit часто отклоняет, а FormData принимает всегда.
+    const formData = new FormData();
+    formData.append('_subject', subject);
+    formData.append('_captcha', 'false');
+    formData.append('_template', 'table');
+    for (const key in fields) {
+      formData.append(key, fields[key]);
+    }
+
+    try {
+      const resp = await fetch(FORMSUBMIT_URL, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        referrerPolicy: 'origin',   // обязательно: FormSubmit проверяет источник
+        body: formData
+      });
+
+      // Пытаемся прочитать тело ответа — там реальная причина ошибки
+      let data = null;
+      try { data = await resp.json(); } catch (e) { /* тело не JSON */ }
+
+      // Успех: HTTP 200 и в теле нет success:false
+      const isSuccess = resp.ok && data &&
+        data.success !== false && data.success !== 'false';
+      if (isSuccess) {
+        return { ok: true, data };
+      }
+
+      // Формируем понятное сообщение об ошибке
+      let errMsg;
+      if (data && data.message) {
+        errMsg = data.message;
+      } else if (resp.status === 403) {
+        errMsg = 'Форма не активирована. Преподавателю нужно нажать «Activate» в письме от FormSubmit (проверьте папку «Спам» на ' + TEACHER_EMAIL + ').';
+      } else if (resp.status === 404) {
+        errMsg = 'FormSubmit не нашёл форму по адресу ' + FORMSUBMIT_URL + '. Проверьте правильность email получателя.';
+      } else if (resp.status === 422) {
+        errMsg = 'FormSubmit отклонил данные: ' + (data && data.message ? data.message : 'некорректные поля формы.');
+      } else {
+        errMsg = 'HTTP ' + resp.status + (data && data.message ? ': ' + data.message : '');
+      }
+      console.error('FormSubmit error:', { status: resp.status, data, errMsg });
+      return { ok: false, error: errMsg };
+
+    } catch (e) {
+      console.error('Email send failed:', e);
+      // Сетевая ошибка — обычно CORS или блокировка
+      return {
+        ok: false,
+        error: 'Сетевая ошибка: ' + e.message + '. Проверьте соединение или попробуйте другой браузер.'
+      };
+    }
+  }
+
+  function formatMistakesForEmail(mistakes) {
+    if (!mistakes || mistakes.length === 0) return 'нет';
+    return mistakes.map((m, i) => {
+      const parts = [`${i + 1}. ${m.title}`];
+      if (m.placedIn) parts.push(`   Студент: ${m.placedIn}`);
+      if (m.correctIn) parts.push(`   Правильно: ${m.correctIn}`);
+      if (m.explain) parts.push(`   Пояснение: ${m.explain}`);
+      return parts.join('\n');
+    }).join('\n\n');
+  }
+
+  function showSendStatus(containerId, status, text) {
+    const box = $(containerId);
+    if (!box) return;
+    let cls, html;
+    if (status === 'sending') {
+      cls = 'sending';
+      html = '<div class="spinner"></div>Отправляем преподавателю...';
+    } else if (status === 'sent') {
+      cls = 'sent';
+      html = '✅ ' + (text || 'Результат отправлен преподавателю');
+    } else {
+      cls = 'failed';
+      // Показываем реальную причину, а не общее сообщение
+      html = '⚠️ ' + (text || 'Не удалось отправить результат. Сообщите преподавателю.');
+    }
+    const el = document.createElement('div');
+    el.className = 'send-status ' + cls;
+    el.innerHTML = html;
+    const existing = box.querySelector('.send-status');
+    if (existing) existing.remove();
+    box.appendChild(el);
+  }
+
+  // ============ ОБНОВЛЕНИЕ СТАТУСОВ В TOC ============
+  function updateStatuses() {
+    ['1.1', '1.2', '1.3'].forEach(key => {
+      const el = $('#status-' + key.replace('.', '-'));
+      if (!el) return;
+      if (state.tasks[key].completed) {
+        el.textContent = 'выполнено';
+        el.className = 'task-status done';
+      } else {
+        el.textContent = 'не выполнено';
+        el.className = 'task-status pending';
+      }
+    });
+  }
+
+  // ============ РАЗБЛОКИРОВКА ЗАДАНИЙ ============
+  function unlockTasks() {
+    state.unlocked = true;
+    ['task-1-1', 'task-1-2', 'task-1-3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('locked');
+    });
+  }
+
+  // ============ ВОССТАНОВЛЕНИЕ СЕССИИ ============
+  function restoreSession(session) {
+    if (!session) return;
+    ['1.1', '1.2', '1.3'].forEach(key => {
+      if (session.tasks && session.tasks[key]) {
+        state.tasks[key] = Object.assign(state.tasks[key], session.tasks[key]);
+      }
+    });
+    updateStatuses();
+  }
+
+  // ============ РЕГИСТРАЦИЯ ============
+  function initRegistration() {
+    const input  = $('#email-input');
+    const btn    = $('#btn-start');
+    const errBox = $('#reg-error');
+    const okBox  = $('#reg-success');
+
+    btn.addEventListener('click', () => {
+      errBox.classList.remove('show');
+      okBox.classList.remove('show');
+
+      const email = normalizeEmail(input.value);
+      if (!email) {
+        errBox.textContent = 'Введите email — без него задания недоступны.';
+        errBox.classList.add('show');
+        input.focus();
+        return;
+      }
+      if (!isValidEmail(email)) {
+        errBox.textContent = 'Введите корректный email (например, student@example.com).';
+        errBox.classList.add('show');
+        input.focus();
+        return;
+      }
+
+      const existing = getSession(email);
+      if (existing) {
+        const tasks = existing.tasks || {};
+        const allDone = ['1.1','1.2','1.3'].every(k => tasks[k] && tasks[k].completed);
+
+        if (allDone) {
+          errBox.innerHTML = 'Этот email уже полностью прошёл практикум. Повторное прохождение невозможно.';
+          errBox.classList.add('show');
+          return;
+        }
+
+        // Частично пройдено — восстанавливаем
+        state.studentEmail = email;
+        restoreSession(existing);
+        input.disabled = true;
+        btn.disabled = true;
+        okBox.innerHTML = 'Ваш email: <span class="email-badge">' + escapeHtml(email) +
+          '</span> Сессия восстановлена. Продолжайте с незавершённого задания.';
+        okBox.classList.add('show');
+        unlockTasks();
+
+        ['1.1','1.2','1.3'].forEach(k => {
+          if (state.tasks[k].completed) {
+            lockTaskByKey(k);
+            renderRestoredResult(k);
+          }
+        });
+
+        const firstPending = ['1.1','1.2','1.3'].find(k => !state.tasks[k].completed);
+        if (firstPending) {
+          const target = document.getElementById('task-' + firstPending.replace('.', '-'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
+      // Новая сессия
+      const sessions = loadSessions();
+      sessions[email] = { email, startedAt: new Date().toISOString(), tasks: {} };
+      saveSessions(sessions);
+
+      state.studentEmail = email;
+      input.disabled = true;
+      btn.disabled = true;
+      okBox.innerHTML = 'Ваш email: <span class="email-badge">' + escapeHtml(email) +
+        '</span> Задания разблокированы. Приступайте к выполнению.';
+      okBox.classList.add('show');
+      unlockTasks();
+      showToast('Задания разблокированы. Удачи!', 2500);
+    });
+  }
+
+  // ============ ЗАДАНИЕ 1.1 ============
+  function initTask11() {
+    const CARDS = [
+      { id: 1,  text: 'Капитал (деньги на старт)',   category: 'resource' },
+      { id: 2,  text: 'Персонал (сотрудники)',       category: 'resource' },
+      { id: 3,  text: 'Оборудование',                 category: 'resource' },
+      { id: 4,  text: 'Помещение',                    category: 'resource' },
+      { id: 5,  text: 'Производство товара',          category: 'process'  },
+      { id: 6,  text: 'Маркетинг и реклама',          category: 'process'  },
+      { id: 7,  text: 'Логистика и доставка',         category: 'process'  },
+      { id: 8,  text: 'Обслуживание клиентов',        category: 'process'  },
+      { id: 9,  text: 'Прибыль',                      category: 'result'   },
+      { id: 10, text: 'Готовая продукция',            category: 'result'   },
+      { id: 11, text: 'Лояльность клиентов',          category: 'result'   },
+      { id: 12, text: 'Доля рынка',                   category: 'result'   }
+    ];
+    const CAT_NAMES = { resource: 'Ресурсы', process: 'Процессы', result: 'Результаты' };
+    const EXPLAIN = {
+      1:  'Капитал — это деньги, которые вкладываются в бизнес. Это ресурс.',
+      2:  'Сотрудники — это трудовой ресурс бизнеса.',
+      3:  'Оборудование — это материальный ресурс, условие работы бизнеса.',
+      4:  'Помещение — это ресурс: условие, без которого бизнес не работает.',
+      5:  'Производство — это действие (процесс), в ходе которого создаётся продукт.',
+      6:  'Маркетинг — это процесс привлечения и удержания клиентов.',
+      7:  'Логистика — это процесс доставки товара.',
+      8:  'Обслуживание клиентов — это процесс взаимодействия после продажи.',
+      9:  'Прибыль — это результат деятельности: то, что осталось после вычета издержек.',
+      10: 'Готовая продукция — это результат производства.',
+      11: 'Лояльность клиентов — это результат работы с клиентами.',
+      12: 'Доля рынка — это результат конкурентной борьбы.'
+    };
+
+    const pool   = $('#pool-11');
+    const zones  = $$('#task-1-1 .zone');
+    const stat   = $('#stat-placed');
+    const btnFin = $('#btn-finish-11');
+    const btnRes = $('#btn-reset-11');
+    const resBox = $('#result-11');
+
+    let selected = null;
+    let submitted = false;
+
+    function createCard(data) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.draggable = true;
+      el.dataset.id = data.id;
+      el.dataset.category = data.category;
+      el.textContent = data.text;
+      el.addEventListener('dragstart', e => {
+        if (submitted) { e.preventDefault(); return; }
+        e.dataTransfer.effectAllowed = 'move';
+        try { e.dataTransfer.setData('text/plain', data.id); } catch(_) {}
+        e.currentTarget.classList.add('selected');
+      });
+      el.addEventListener('dragend', () => {
+        el.classList.remove('selected');
+        $$('#task-1-1 .dragover').forEach(x => x.classList.remove('dragover'));
+      });
+      el.addEventListener('click', () => {
+        if (submitted) return;
+        $$('#task-1-1 .card.selected').forEach(c => { if (c !== el) c.classList.remove('selected'); });
+        if (selected === el) { el.classList.remove('selected'); selected = null; }
+        else { el.classList.add('selected'); selected = el; showToast('Карточка выбрана. Нажмите на зону.', 2000); }
+      });
+      return el;
+    }
+
+    function renderPool() {
+      pool.querySelectorAll('.card').forEach(c => c.remove());
+      shuffle(CARDS).forEach(c => pool.appendChild(createCard(c)));
+    }
+
+    function updateStat() {
+      stat.textContent = document.querySelectorAll('#task-1-1 .zone .card').length;
+    }
+
+    function setupDrop(el, getTarget) {
+      el.addEventListener('dragover', e => {
+        if (submitted) return;
+        e.preventDefault();
+        el.classList.add('dragover');
+      });
+      el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+      el.addEventListener('drop', e => {
+        if (submitted) return;
+        e.preventDefault();
+        el.classList.remove('dragover');
+        const dragging = document.querySelector('#task-1-1 .card.selected');
+        if (dragging) {
+          getTarget().appendChild(dragging);
+          dragging.classList.remove('selected');
+          selected = null;
+          updateStat();
+        }
+      });
+    }
+
+    setupDrop(pool, () => pool);
+    zones.forEach(z => {
+      setupDrop(z, () => z.querySelector('.zone-list'));
+      z.addEventListener('click', () => {
+        if (submitted) return;
+        if (selected) {
+          z.querySelector('.zone-list').appendChild(selected);
+          selected.classList.remove('selected');
+          selected = null;
+          updateStat();
+        }
+      });
+    });
+
+    pool.addEventListener('click', e => {
+      if (submitted) return;
+      if (e.target.classList.contains('card')) return;
+      if (selected) {
+        pool.appendChild(selected);
+        selected.classList.remove('selected');
+        selected = null;
+        updateStat();
+      }
+    });
+
+    btnRes.addEventListener('click', () => {
+      if (submitted) return;
+      zones.forEach(z => z.querySelector('.zone-list').innerHTML = '');
+      resBox.classList.remove('show');
+      resBox.innerHTML = '';
+      renderPool();
+      updateStat();
+      showToast('Задание сброшено.', 2000);
+    });
+
+    btnFin.addEventListener('click', async () => {
+      if (submitted) return;
+
+      const placements = {};
+      zones.forEach(z => {
+        z.querySelectorAll('.card').forEach(c => {
+          placements[c.dataset.id] = z.dataset.category;
+        });
+      });
+
+      const placed = document.querySelectorAll('#task-1-1 .zone .card').length;
+      if (placed < CARDS.length) {
+        if (!confirm(`Размещено ${placed} из ${CARDS.length} карточек.\nНеразмещённые будут считаться ошибками.\n\nЗавершить?`)) return;
+      }
+
+      // Подсчёт
+      let correct = 0;
+      const mistakes = [];
+      CARDS.forEach(c => {
+        const placedIn = placements[c.id];
+        if (placedIn === c.category) correct++;
+        else mistakes.push({ card: c, placedIn });
+      });
+
+      const total = CARDS.length;
+      const pct = Math.round((correct / total) * 100);
+
+      // Сохранение
+      const taskData = {
+        completed: true,
+        correct, total, pct,
+        completedAt: new Date().toISOString(),
+        mistakes: mistakes.map(m => ({
+          title: m.card.text,
+          placedIn: m.placedIn ? CAT_NAMES[m.placedIn] : 'не размещена',
+          correctIn: CAT_NAMES[m.card.category],
+          explain: EXPLAIN[m.card.id]
+        }))
+      };
+      state.tasks['1.1'] = taskData;
+      upsertTask(state.studentEmail, '1.1', taskData);
+      updateStatuses();
+
+      // Локальный результат
+      renderResult11(resBox, correct, total, pct, mistakes, CAT_NAMES, EXPLAIN);
+
+      // Блокировка
+      submitted = true;
+      lockTask11();
+      btnFin.disabled = true;
+      btnRes.disabled = true;
+
+      // Отправка на почту преподавателя
+      showSendStatus('#result-11', 'sending');
+      const sendResult = await sendToTeacher(
+        `[Экономический практикум] Задание 1.1 — ${state.studentEmail}`,
+        {
+          Студент: state.studentEmail,
+          Задание: 'Задание 1.1. Собери бизнес-модель',
+          Результат: `${correct} из ${total} (${pct}%)`,
+          Дата: new Date().toLocaleString('ru-RU'),
+          Ошибки: formatMistakesForEmail(taskData.mistakes)
+        }
+      );
+      showSendStatus('#result-11', sendResult.ok ? 'sent' : 'failed', sendResult.ok ? null : sendResult.error);
+    });
+
+    function lockTask11() {
+      $$('#task-1-1 .card').forEach(c => { c.draggable = false; c.classList.add('locked'); });
+    }
+
+    renderPool();
+    updateStat();
+  }
+
+  function renderResult11(resBox, correct, total, pct, mistakes, CAT_NAMES, EXPLAIN) {
+    let cls, verdict;
+    if (pct >= 90)      { cls = 'excellent'; verdict = 'Отлично! Вы хорошо разбираетесь в составляющих бизнеса.'; }
+    else if (pct >= 70) { cls = 'good';      verdict = 'Хорошо! Осталось закрепить несколько понятий.'; }
+    else if (pct >= 50) { cls = 'ok';        verdict = 'Удовлетворительно. Повторите раздел «Составляющие бизнеса».'; }
+    else                { cls = 'bad';       verdict = 'Стоит вернуться к теории: раздел «Составляющие бизнеса».'; }
+
+    let mistakesHtml;
+    if (mistakes.length === 0) {
+      mistakesHtml = `<div class="no-mistakes">Ошибок нет — все карточки размещены верно. Отличная работа!</div>`;
+    } else {
+      mistakesHtml = '<ul>' + mistakes.map(m => {
+        const placedText = m.placedIn ? `вы разместили в «${CAT_NAMES[m.placedIn]}»` : 'не размещена';
+        return `<li>
+          <b>${escapeHtml(m.card.text)}</b> — ${placedText}, а нужно <span class="right">в «${CAT_NAMES[m.card.category]}»</span>.
+          <div class="explain">${escapeHtml(EXPLAIN[m.card.id])}</div>
+        </li>`;
+      }).join('') + '</ul>';
+    }
+
+    resBox.innerHTML = `
+      <div class="result-top">
+        <div class="result-percent ${cls}">${pct}%</div>
+        <div class="result-count">Верно: ${correct} из ${total}</div>
+        <div class="result-email">📧 ${escapeHtml(state.studentEmail)}</div>
+      </div>
+      <div class="result-verdict">${verdict}</div>
+      <div class="result-mistakes">
+        <h4>${mistakes.length ? 'Разбор ошибок (' + mistakes.length + '):' : 'Разбор ошибок'}</h4>
+        ${mistakesHtml}
+      </div>
+    `;
+    resBox.classList.add('show');
+    resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ============ ЗАДАНИЕ 1.2 ============
+  function initTask12() {
+    const CARDS = [
+      { id: 1, statement: 'Для старта бизнеса всегда нужны миллионы рублей', answer: false,
+        explanation: 'Многие бизнесы стартуют с минимальными вложениями: услуги, онлайн-торговля, репетиторство. Важнее идея и спрос, чем размер капитала.' },
+      { id: 2, statement: 'Бизнес-план нужен только для получения кредита в банке', answer: false,
+        explanation: 'Бизнес-план — это инструмент управления: он помогает ставить цели, считать деньги и вовремя замечать проблемы.' },
+      { id: 3, statement: 'Предприниматель несёт риск потерь', answer: true,
+        explanation: 'Риск — неотъемлемая черта предпринимательства. Именно поэтому важно оценивать риски и иметь резерв.' },
+      { id: 4, statement: 'Прибыль и выручка — это одно и то же', answer: false,
+        explanation: 'Выручка — все деньги от продаж. Прибыль = выручка − все издержки. Прибыль всегда меньше выручки.' },
+      { id: 5, statement: 'Конкуренты только мешают бизнесу', answer: false,
+        explanation: 'Конкуренция заставляет улучшать продукт, снижать цены и искать новые решения. Её отсутствие часто означает отсутствие рынка.' },
+      { id: 6, statement: 'Если бизнес убыточен, нужно сразу закрывать', answer: false,
+        explanation: 'Убыток на старте — норма. Важно понимать, когда бизнес выйдет на точку безубыточности, и корректировать стратегию.' },
+      { id: 7, statement: 'Постоянные издержки не зависят от объёма продаж', answer: true,
+        explanation: 'Аренда, оклады, подписки платятся независимо от того, сколько вы продали. Переменные — зависят от объёма.' },
+      { id: 8, statement: 'Самозанятый может нанимать сотрудников по трудовому договору', answer: false,
+        explanation: 'Самозанятый работает сам или с партнёрами по ГПХ, но не оформляет трудовые договоры. Для найма нужен ИП или ООО.' }
+    ];
+
+    const grid   = $('#flash-grid-12');
+    const stat   = $('#stat-answered');
+    const btnFin = $('#btn-finish-12');
+    const btnRes = $('#btn-reset-12');
+    const resBox = $('#result-12');
+
+    const answers = {};
+    let submitted = false;
+
+    function render() {
+      grid.innerHTML = '';
+      shuffle(CARDS).forEach((data, idx) => {
+        const card = document.createElement('div');
+        card.className = 'flash-card';
+        card.dataset.id = data.id;
+        card.innerHTML = `
+          <div class="flash-card-inner">
+            <div class="flash-face flash-front">
+              <div>
+                <div class="card-num">Утверждение ${idx + 1} из ${CARDS.length}</div>
+                <div class="statement">${escapeHtml(data.statement)}</div>
+              </div>
+              <div class="answer-btns">
+                <button class="answer-btn" data-ans="true">Верно</button>
+                <button class="answer-btn" data-ans="false">Неверно</button>
+              </div>
+            </div>
+            <div class="flash-face flash-back">
+              <div>
+                <div class="back-label">Ваш ответ</div>
+                <div class="back-value" data-back-value></div>
+              </div>
+              <button class="btn-change" data-change>Изменить</button>
+            </div>
+          </div>
+        `;
+        card.querySelectorAll('.answer-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            if (submitted) return;
+            const ans = btn.dataset.ans === 'true';
+            answers[data.id] = ans;
+            const backVal = card.querySelector('[data-back-value]');
+            backVal.textContent = ans ? 'Верно' : 'Неверно';
+            backVal.className = 'back-value ' + (ans ? 'picked-true' : 'picked-false');
+            card.classList.add('flipped');
+            stat.textContent = Object.keys(answers).length;
+          });
+        });
+        card.querySelector('[data-change]').addEventListener('click', e => {
+          e.stopPropagation();
+          if (submitted) return;
+          card.classList.remove('flipped');
+        });
+        grid.appendChild(card);
+      });
+      stat.textContent = 0;
+    }
+
+    btnRes.addEventListener('click', () => {
+      if (submitted) return;
+      Object.keys(answers).forEach(k => delete answers[k]);
+      resBox.classList.remove('show');
+      resBox.innerHTML = '';
+      render();
+      showToast('Задание сброшено.', 2000);
+    });
+
+    btnFin.addEventListener('click', async () => {
+      if (submitted) return;
+      const answered = Object.keys(answers).length;
+      if (answered < CARDS.length) {
+        if (!confirm(`Отвечено ${answered} из ${CARDS.length}.\nНеотвеченные будут считаться ошибками.\n\nЗавершить?`)) return;
+      }
+
+      let correct = 0;
+      const mistakes = [];
+      CARDS.forEach(c => {
+        const ua = Object.prototype.hasOwnProperty.call(answers, c.id) ? answers[c.id] : null;
+        if (ua === c.answer) correct++;
+        else mistakes.push({ card: c, userAnswer: ua });
+      });
+
+      const total = CARDS.length;
+      const pct = Math.round((correct / total) * 100);
+
+      const taskData = {
+        completed: true, correct, total, pct,
+        completedAt: new Date().toISOString(),
+        mistakes: mistakes.map(m => ({
+          title: m.card.statement,
+          placedIn: m.userAnswer === null ? 'не отвечено' : (m.userAnswer ? 'Верно' : 'Неверно'),
+          correctIn: m.card.answer ? 'Верно' : 'Неверно',
+          explain: m.card.explanation
+        }))
+      };
+      state.tasks['1.2'] = taskData;
+      upsertTask(state.studentEmail, '1.2', taskData);
+      updateStatuses();
+
+      // Локальный результат
+      let cls, verdict;
+      if (pct >= 90)      { cls = 'excellent'; verdict = 'Отлично! Вы хорошо разбираетесь в мифах о бизнесе.'; }
+      else if (pct >= 70) { cls = 'good';      verdict = 'Хорошо! Осталось развеять несколько мифов.'; }
+      else if (pct >= 50) { cls = 'ok';        verdict = 'Удовлетворительно. Повторите раздел «Мифы о бизнесе».'; }
+      else                { cls = 'bad';       verdict = 'Стоит вернуться к теории: раздел «Мифы о бизнесе».'; }
+
+      let mistakesHtml;
+      if (mistakes.length === 0) {
+        mistakesHtml = `<div class="no-mistakes">Ошибок нет — все мифы развеяны верно. Отличная работа!</div>`;
+      } else {
+        mistakesHtml = '<ul>' + mistakes.map(m => {
+          const ua = m.userAnswer === null ? 'не отвечено' : (m.userAnswer ? 'Верно' : 'Неверно');
+          return `<li>
+            <b>«${escapeHtml(m.card.statement)}»</b>
+            <div style="margin-top:4px;font-size:13px;">Ваш ответ: <span class="wrong">${ua}</span>. Правильно: <span class="right">${m.card.answer ? 'Верно' : 'Неверно'}</span>.</div>
+            <div class="explain">${escapeHtml(m.card.explanation)}</div>
+          </li>`;
+        }).join('') + '</ul>';
+      }
+
+      resBox.innerHTML = `
+        <div class="result-top">
+          <div class="result-percent ${cls}">${pct}%</div>
+          <div class="result-count">Верно: ${correct} из ${total}</div>
+          <div class="result-email">📧 ${escapeHtml(state.studentEmail)}</div>
+        </div>
+        <div class="result-verdict">${verdict}</div>
+        <div class="result-mistakes">
+          <h4>${mistakes.length ? 'Разбор ошибок (' + mistakes.length + '):' : 'Разбор ошибок'}</h4>
+          ${mistakesHtml}
+        </div>
+      `;
+      resBox.classList.add('show');
+      resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      submitted = true;
+      grid.querySelectorAll('button').forEach(b => b.disabled = true);
+      btnFin.disabled = true;
+      btnRes.disabled = true;
+
+      showSendStatus('#result-12', 'sending');
+      const sendResult = await sendToTeacher(
+        `[Экономический практикум] Задание 1.2 — ${state.studentEmail}`,
+        {
+          Студент: state.studentEmail,
+          Задание: 'Задание 1.2. Мифы о предпринимательстве',
+          Результат: `${correct} из ${total} (${pct}%)`,
+          Дата: new Date().toLocaleString('ru-RU'),
+          Ошибки: formatMistakesForEmail(taskData.mistakes)
+        }
+      );
+      showSendStatus('#result-12', sendResult.ok ? 'sent' : 'failed', sendResult.ok ? null : sendResult.error);
+    });
+
+    render();
+  }
+
+  // ============ ЗАДАНИЕ 1.3 ============
+  function initTask13() {
+    const STAGES = [
+      { id: 'idea',     text: 'Идея и гипотеза',                            order: 1 },
+      { id: 'market',   text: 'Анализ рынка и конкурентов',                 order: 2 },
+      { id: 'plan',     text: 'Составление бизнес-плана',                   order: 3 },
+      { id: 'register', text: 'Регистрация бизнеса (ИП/ООО/самозанятость)', order: 4 },
+      { id: 'launch',   text: 'Запуск и первые продажи',                    order: 5 },
+      { id: 'analyze',  text: 'Анализ результатов и корректировка',         order: 6 }
+    ];
+    const EXPLAIN = {
+      idea:     'Идея и гипотеза — отправная точка любого бизнеса.',
+      market:   'Анализ рынка проверяет, нужен ли продукт и кто уже на рынке.',
+      plan:     'Бизнес-план превращает идею в расчёты: деньги, окупаемость, риски.',
+      register: 'Регистрация — выбор ОПФ и налогового режима.',
+      launch:   'Запуск и первые продажи — реальная проверка гипотезы деньгами клиентов.',
+      analyze:  'Анализ результатов — что сработало, а что нет. Основа для следующего витка.'
+    };
+
+    const list   = $('#sort-list-13');
+    const stat   = $('#stat-sort-checked');
+    const btnFin = $('#btn-finish-13');
+    const btnRes = $('#btn-reset-13');
+    const resBox = $('#result-13');
+
+    let currentOrder = [];
+    let submitted = false;
+
+    function getStage(id) { return STAGES.find(s => s.id === id); }
+
+    function initOrder() {
+      const ids = STAGES.map(s => s.id);
+      let sh;
+      do { sh = shuffle(ids); } while (sh.every((id, i) => getStage(id).order === i + 1));
+      currentOrder = sh;
+    }
+
+    function render() {
+      list.innerHTML = '';
+      currentOrder.forEach((id, index) => {
+        const s = getStage(id);
+        const li = document.createElement('li');
+        li.className = 'sort-item';
+        li.draggable = true;
+        li.dataset.id = id;
+        li.dataset.position = index;
+        li.innerHTML = `
+          <div class="num">${index + 1}</div>
+          <div class="text">${escapeHtml(s.text)}</div>
+          <div class="arrows">
+            <button class="arrow-btn" data-dir="up" ${index === 0 ? 'disabled' : ''}>▲</button>
+            <button class="arrow-btn" data-dir="down" ${index === currentOrder.length - 1 ? 'disabled' : ''}>▼</button>
+          </div>
+        `;
+        li.addEventListener('dragstart', e => {
+          if (submitted) { e.preventDefault(); return; }
+          e.dataTransfer.effectAllowed = 'move';
+          try { e.dataTransfer.setData('text/plain', index); } catch(_) {}
+          li.classList.add('dragging');
+        });
+        li.addEventListener('dragend', () => li.classList.remove('dragging'));
+        li.addEventListener('dragover', e => {
+          if (submitted) return;
+          e.preventDefault();
+        });
+        li.addEventListener('drop', e => {
+          if (submitted) return;
+          e.preventDefault();
+          const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+          const toIdx = index;
+          if (isNaN(fromIdx) || fromIdx === toIdx) return;
+          const [moved] = currentOrder.splice(fromIdx, 1);
+          currentOrder.splice(toIdx, 0, moved);
+          render();
+        });
+        li.querySelectorAll('.arrow-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            if (submitted) return;
+            const dir = btn.dataset.dir;
+            const newIdx = dir === 'up' ? index - 1 : index + 1;
+            if (newIdx < 0 || newIdx >= currentOrder.length) return;
+            [currentOrder[index], currentOrder[newIdx]] = [currentOrder[newIdx], currentOrder[index]];
+            render();
+          });
+        });
+        list.appendChild(li);
+      });
+    }
+
+    btnRes.addEventListener('click', () => {
+      if (submitted) return;
+      resBox.classList.remove('show');
+      resBox.innerHTML = '';
+      stat.textContent = '—';
+      initOrder();
+      render();
+      showToast('Задание сброшено.', 2000);
+    });
+
+    btnFin.addEventListener('click', async () => {
+      if (submitted) return;
+
+      let correct = 0;
+      const mistakes = [];
+      currentOrder.forEach((id, index) => {
+        const s = getStage(id);
+        if (s.order === index + 1) correct++;
+        else mistakes.push({
+          card: s,
+          placedIn: `позиция ${index + 1}`,
+          correctIn: `позиция ${s.order}`,
+          explain: EXPLAIN[id]
+        });
+      });
+
+      const total = STAGES.length;
+      const pct = Math.round((correct / total) * 100);
+      stat.textContent = `${correct} из ${total}`;
+
+      const taskData = {
+        completed: true, correct, total, pct,
+        completedAt: new Date().toISOString(),
+        mistakes
+      };
+      state.tasks['1.3'] = taskData;
+      upsertTask(state.studentEmail, '1.3', taskData);
+      updateStatuses();
+
+      let cls, verdict;
+      if (pct >= 90)      { cls = 'excellent'; verdict = 'Отлично! Жизненный цикл запуска бизнеса усвоен.'; }
+      else if (pct >= 70) { cls = 'good';      verdict = 'Хорошо! Порядок почти правильный.'; }
+      else if (pct >= 50) { cls = 'ok';        verdict = 'Удовлетворительно. Повторите этапы запуска.'; }
+      else                { cls = 'bad';       verdict = 'Стоит вернуться к теории: раздел «Этапы запуска бизнеса».'; }
+
+      let mistakesHtml;
+      if (mistakes.length === 0) {
+        mistakesHtml = `<div class="no-mistakes">Идеально! Порядок полностью верный.</div>`;
+      } else {
+        mistakesHtml = '<ul>' + mistakes.map(m => `
+          <li>
+            <b>${escapeHtml(m.card.text)}</b> — ${escapeHtml(m.placedIn)}, а нужно <span class="right">${escapeHtml(m.correctIn)}</span>.
+            <div class="explain">${escapeHtml(m.explain)}</div>
+          </li>
+        `).join('') + '</ul>';
+      }
+
+      resBox.innerHTML = `
+        <div class="result-top">
+          <div class="result-percent ${cls}">${pct}%</div>
+          <div class="result-count">Верно: ${correct} из ${total}</div>
+          <div class="result-email">📧 ${escapeHtml(state.studentEmail)}</div>
+        </div>
+        <div class="result-verdict">${verdict}</div>
+        <div class="result-mistakes">
+          <h4>${mistakes.length ? 'Разбор ошибок (' + mistakes.length + '):' : 'Разбор ошибок'}</h4>
+          ${mistakesHtml}
+        </div>
+      `;
+      resBox.classList.add('show');
+      resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      submitted = true;
+      list.querySelectorAll('button').forEach(b => b.disabled = true);
+      list.querySelectorAll('.sort-item').forEach(li => li.draggable = false);
+      btnFin.disabled = true;
+      btnRes.disabled = true;
+
+      showSendStatus('#result-13', 'sending');
+      const sendResult = await sendToTeacher(
+        `[Экономический практикум] Задание 1.3 — ${state.studentEmail}`,
+        {
+          Студент: state.studentEmail,
+          Задание: 'Задание 1.3. Жизненный цикл запуска бизнеса',
+          Результат: `${correct} из ${total} (${pct}%)`,
+          Дата: new Date().toLocaleString('ru-RU'),
+          Ошибки: formatMistakesForEmail(mistakes)
+        }
+      );
+      showSendStatus('#result-13', sendResult.ok ? 'sent' : 'failed', sendResult.ok ? null : sendResult.error);
+    });
+
+    initOrder();
+    render();
+  }
+
+  // ============ ВОССТАНОВЛЕНИЕ РЕЗУЛЬТАТОВ ============
+  function lockTaskByKey(key) {
+    const section = document.getElementById('task-' + key.replace('.', '-'));
+    if (!section) return;
+    section.querySelectorAll('button').forEach(b => { if (!b.classList.contains('btn-change')) b.disabled = true; });
+    section.querySelectorAll('.card, .flash-card, .sort-item').forEach(el => { el.draggable = false; });
+  }
+
+  function renderRestoredResult(key) {
+    const t = state.tasks[key];
+    const resBox = document.getElementById('result-' + key.replace('.', '-'));
+    if (!resBox || !t.completed) return;
+    let cls, verdict;
+    if (t.pct >= 90)      { cls = 'excellent'; verdict = 'Отлично!'; }
+    else if (t.pct >= 70) { cls = 'good';      verdict = 'Хорошо!'; }
+    else if (t.pct >= 50) { cls = 'ok';        verdict = 'Удовлетворительно.'; }
+    else                  { cls = 'bad';       verdict = 'Стоит повторить теорию.'; }
+
+    let mistakesHtml;
+    if (!t.mistakes || t.mistakes.length === 0) {
+      mistakesHtml = `<div class="no-mistakes">Ошибок нет.</div>`;
+    } else {
+      mistakesHtml = '<ul>' + t.mistakes.map(m => `
+        <li>
+          <b>${escapeHtml(m.title || '')}</b>
+          ${m.placedIn ? '— вы: ' + escapeHtml(m.placedIn) : ''}
+          ${m.correctIn ? ', правильно: <span class="right">' + escapeHtml(m.correctIn) + '</span>' : ''}
+          ${m.explain ? '<div class="explain">' + escapeHtml(m.explain) + '</div>' : ''}
+        </li>
+      `).join('') + '</ul>';
+    }
+
+    resBox.innerHTML = `
+      <div class="result-top">
+        <div class="result-percent ${cls}">${t.pct}%</div>
+        <div class="result-count">Верно: ${t.correct} из ${t.total}</div>
+        <div class="result-email">📧 ${escapeHtml(state.studentEmail)}</div>
+      </div>
+      <div class="result-verdict">${verdict} (задание уже завершено ранее)</div>
+      <div class="result-mistakes">
+        <h4>${t.mistakes && t.mistakes.length ? 'Разбор ошибок (' + t.mistakes.length + '):' : 'Разбор ошибок'}</h4>
+        ${mistakesHtml}
+      </div>
+    `;
+    resBox.classList.add('show');
+  }
+
+  // ============ ИНИЦИАЛИЗАЦИЯ ============
+  initRegistration();
+  initTask11();
+  initTask12();
+  initTask13();
+  updateStatuses();
+
+})();
+</script>
+</body>
+</html>
